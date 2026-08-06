@@ -1,0 +1,5 @@
+# Replace this file with the exact line Google AdSense gives you after approval.
+# It will look like the line below, with pub-0000000000000000 swapped for your
+# own publisher ID. An incorrect or missing ads.txt stops ads from serving.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

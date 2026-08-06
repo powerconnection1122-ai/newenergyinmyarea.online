@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy In My Area — compare energy plans at your address</title>
+<meta name="description" content="Compare electricity, gas and solar options available at your address. Independent rate comparison plus a guide that answers your questions in plain language.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap');
+
+:root{
+  --bond:#E7ECEF; --paper:#F7F9FA; --white:#fff;
+  --ink:#0F1B29; --ink2:#43596B; --rule:#C3D0D8; --hair:#DCE4E9;
+  --panel:#132433; --volt:#FFC53D; --live:#3BD9A4; --deep:#0E5C56;
+  --shadow:rgba(15,27,41,.16);
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bond);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:56px 56px,56px 56px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(231,236,239,0) 34%,rgba(231,236,239,.94) 100%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+h1,h2,h3,h4{font-family:var(--display);margin:0;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--rule);max-width:120px}
+.eyebrow.mid{justify-content:center}
+.eyebrow.mid::before{content:"";height:1px;flex:1;background:var(--rule);max-width:80px}
+.eyebrow.mid::after{max-width:80px}
+
+/* ---------- disclosure strip + header ---------- */
+.strip{background:var(--panel);color:#9CB2C2;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-align:center;padding:7px 16px}
+.strip a{color:var(--volt)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(231,236,239,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;letter-spacing:-.035em;font-size:19px;text-decoration:none;line-height:1.05}
+.mark small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;font-weight:400;color:var(--ink2);text-transform:uppercase;margin-top:2px}
+.dial{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);position:relative;flex:none}
+.dial::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:8px;background:var(--ink);transform-origin:top center;transform:translate(-50%,0) rotate(38deg)}
+.bar nav{margin-left:auto;display:flex;gap:24px}
+.bar nav a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.bar nav a:hover{color:var(--ink);border-bottom-color:var(--volt)}
+.tel{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);border-radius:99px;padding:8px 15px;white-space:nowrap}
+.tel:hover{background:var(--ink);color:#fff}
+@media(max-width:1040px){.bar nav{display:none}}
+@media(max-width:520px){.tel{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 76px;position:relative}
+.stack{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero h1{font-size:clamp(34px,5vw,60px);font-weight:800;max-width:18ch;margin:18px 0 16px}
+.hero h1 em{font-style:normal;position:relative;white-space:nowrap;z-index:1}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.2em;background:var(--volt);z-index:-1}
+.lede{font-size:18.5px;color:var(--ink2);max-width:56ch;margin:0 0 30px}
+
+/* lookup form */
+.lookup{display:flex;gap:8px;background:var(--white);border:1px solid var(--hair);border-radius:14px;padding:8px;width:100%;max-width:660px;
+  box-shadow:0 18px 34px -24px var(--shadow)}
+.lookup input{flex:1 1 180px;min-width:0;border:0;outline:none;background:transparent;font-family:var(--mono);font-size:16px;letter-spacing:.08em;padding:12px 14px;color:var(--ink)}
+.lookup input::placeholder{color:#93A7B3;letter-spacing:.06em}
+.lookup select{border:0;outline:none;background:var(--bond);border-radius:9px;font-family:var(--body);font-size:15px;padding:0 12px;color:var(--ink);cursor:pointer}
+.lookup button{border:0;border-radius:9px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;cursor:pointer;white-space:nowrap}
+.lookup button:hover{background:#1d3348}
+.underline{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:14px 0 0}
+.formerr{color:#A8321E;font-size:14px;margin:10px 0 0;min-height:20px}
+@media(max-width:620px){.lookup{flex-wrap:wrap}.lookup button,.lookup select{flex:1 1 100%;padding:13px}}
+
+.orbar{display:flex;align-items:center;gap:16px;width:100%;max-width:900px;margin:44px 0 20px}
+.orbar span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.orbar::before,.orbar::after{content:"";height:1px;flex:1;background:var(--rule)}
+
+/* ================= chat panel ================= */
+.panel{width:100%;max-width:900px;text-align:left;background:var(--panel);border-radius:18px;padding:12px;position:relative;
+  box-shadow:0 34px 64px -28px var(--shadow),0 1px 0 rgba(255,255,255,.14) inset}
+.panel::before,.panel::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;top:15px;background:radial-gradient(circle at 35% 30%,#6c8399,#2b3f52)}
+.panel::before{left:15px}
+.panel::after{right:15px}
+.readout{display:flex;align-items:center;gap:10px;padding:9px 30px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8AA3B6}
+.lamp{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--live)}}
+.reset{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;color:#8AA3B6;cursor:pointer;border-bottom:1px solid transparent}
+.reset:hover{color:var(--volt);border-bottom-color:var(--volt)}
+.screen{background:var(--paper);border-radius:11px;display:flex;flex-direction:column;height:512px;position:relative;overflow:hidden}
+.log{flex:1;overflow-y:auto;padding:26px 26px 6px;scroll-behavior:smooth}
+.log::-webkit-scrollbar{width:9px}
+.log::-webkit-scrollbar-thumb{background:#cbd7de;border-radius:99px;border:3px solid var(--paper)}
+.m{display:flex;gap:13px;margin-bottom:24px;animation:rise .3s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.av{width:25px;height:25px;border-radius:50%;border:1.5px solid var(--ink);flex:none;margin-top:3px;position:relative;background:#fff}
+.av::after{content:"";position:absolute;left:50%;top:50%;width:1.5px;height:7px;background:var(--ink);transform-origin:top center;transform:translate(-50%,0) rotate(38deg)}
+.body{min-width:0;font-size:16px;line-height:1.62;flex:1}
+.body p{margin:0 0 11px}
+.body p:last-child{margin-bottom:0}
+.body ul,.body ol{margin:4px 0 12px;padding-left:20px}
+.body li{margin-bottom:5px}
+.body code{font-family:var(--mono);font-size:14px;background:#E4EAEE;padding:1px 5px;border-radius:4px}
+.body h4{font-size:15px;font-weight:700;margin:14px 0 7px;letter-spacing:0}
+.m.user{justify-content:flex-end}
+.m.user .body{flex:0 1 auto;max-width:78%;background:var(--panel);color:#E8F0F5;padding:11px 15px;border-radius:15px 15px 4px 15px}
+.caret{display:inline-block;width:7px;height:14px;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:0}}
+.dots span{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--ink2);animation:bob 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.acts{display:flex;gap:14px;margin-top:10px;opacity:0;transition:opacity .15s}
+.m:hover .acts,.m:focus-within .acts{opacity:1}
+.acts button{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;padding:0;color:var(--ink2);cursor:pointer;border-bottom:1px solid transparent}
+.acts button:hover{color:var(--ink);border-bottom-color:var(--rule)}
+.starters{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:4px 0 8px;max-width:640px}
+.starter{text-align:left;background:#fff;border:1px solid var(--hair);border-radius:11px;padding:13px 14px;cursor:pointer;font-family:var(--body);font-size:14.5px;line-height:1.35;color:var(--ink);display:flex;gap:9px;align-items:flex-start;transition:border-color .15s,transform .15s,box-shadow .15s}
+.starter:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 6px 14px -10px var(--shadow)}
+.starter span{font-family:var(--mono);font-size:12px;color:var(--deep);flex:none;margin-top:1px}
+@media(max-width:560px){.starters{grid-template-columns:1fr}}
+.jump{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;box-shadow:0 8px 18px -8px var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.jump.on{opacity:1;pointer-events:auto}
+.composer{margin:8px 14px 6px;background:#fff;border:1px solid var(--hair);border-radius:15px;padding:8px 8px 8px 15px;display:flex;align-items:flex-end;gap:9px;transition:border-color .15s,box-shadow .15s}
+.composer:focus-within{border-color:#9FB2BE;box-shadow:0 0 0 3px rgba(255,197,61,.32)}
+.composer textarea{flex:1;border:0;outline:none;resize:none;background:transparent;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);max-height:128px;padding:7px 0}
+.composer textarea::placeholder{color:#8FA3B0}
+.send{width:35px;height:35px;flex:none;border:0;border-radius:50%;background:var(--volt);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s}
+.send:hover:not(:disabled){background:#ffd469;transform:translateY(-1px)}
+.send:disabled{background:#DFE6EA;color:#9AABB5;cursor:not-allowed}
+.send svg{width:15px;height:15px;display:block}
+.disclaim{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#7A8F9D;text-align:center;padding:6px 8px 12px}
+
+/* ---------- results ---------- */
+.results{padding:76px 0;border-top:1px solid var(--rule);display:none}
+.results.on{display:block}
+.rhead{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.rhead h2{font-size:clamp(26px,3vw,38px);font-weight:700}
+.rhead .count{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:8px 0 0}
+.sorter{margin-left:auto;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.sorter select{font-family:var(--body);font-size:15px;border:1px solid var(--rule);background:var(--white);border-radius:8px;padding:8px 10px;color:var(--ink);cursor:pointer}
+.plans{display:flex;flex-direction:column;gap:12px}
+.plan{background:var(--white);border:1px solid var(--hair);border-radius:14px;padding:22px 24px;display:grid;
+  grid-template-columns:1.5fr .9fr .9fr .9fr auto;gap:22px;align-items:center;transition:border-color .15s,box-shadow .15s}
+.plan:hover{border-color:#9FB2BE;box-shadow:0 12px 26px -22px var(--shadow)}
+.plan .who h3{font-size:20px;font-weight:700}
+.plan .who p{margin:5px 0 0;font-size:14.5px;color:var(--ink2)}
+.badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--volt);color:var(--ink);padding:3px 8px;border-radius:99px;margin-bottom:7px}
+.badge.green{background:#CBEFE3;color:var(--deep)}
+.cell .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.cell .v{font-family:var(--display);font-size:21px;font-weight:700}
+.cell .v small{font-family:var(--body);font-size:13px;font-weight:400;color:var(--ink2)}
+.plan .go{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.plan .go a{background:var(--ink);color:#fff;text-decoration:none;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:9px}
+.plan .go a:hover{background:#1d3348}
+.plan .go .more{background:var(--ink);color:#fff;border:0;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:9px;cursor:pointer}
+.plan .go .more:hover{background:#1d3348;color:#fff}
+.plan .go button{background:none;border:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);cursor:pointer;padding:0}
+.plan .go button:hover{color:var(--ink)}
+.detail{grid-column:1/-1;border-top:1px solid var(--hair);margin-top:4px;padding-top:18px;display:none}
+.detail.on{display:block}
+.detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:0 0 14px}
+.detail dt{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
+.detail dd{margin:0;font-size:15.5px}
+.detail p{margin:0;font-size:15px;color:var(--ink2)}
+.detail .out{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--volt)}
+@media(max-width:940px){.plan{grid-template-columns:1fr 1fr;gap:18px}.plan .who{grid-column:1/-1}.plan .go{grid-column:1/-1}}
+
+/* ---------- generic sections ---------- */
+.section{padding:72px 0;border-top:1px solid var(--rule)}
+.section h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin:18px 0 12px;max-width:20ch}
+.section .intro{color:var(--ink2);max-width:58ch;margin:0 0 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step .n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink2)}
+.step h3{font-size:20px;font-weight:700;margin:10px 0 8px}
+.step p{margin:0;font-size:15.5px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.card{background:var(--bond);padding:26px 22px;display:flex;flex-direction:column;min-height:216px;transition:background .18s}
+.card:hover{background:var(--paper)}
+.card .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.card h3{font-size:21px;font-weight:700;margin:11px 0 9px}
+.card p{margin:0 0 18px;font-size:15px;color:var(--ink2)}
+.card button{margin-top:auto;align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--volt)}
+.card button:hover{border-bottom-width:2px}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:26px}}
+
+.concierge{background:var(--panel);color:#DCE7EE;border-radius:18px;padding:44px 46px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.concierge h2{color:#fff;font-size:clamp(24px,2.8vw,34px);max-width:16ch;margin:0 0 12px}
+.concierge p{margin:0;color:#9CB2C2;max-width:46ch}
+.concierge .cta{margin-left:auto;text-align:right}
+.concierge .cta a{display:inline-block;background:var(--volt);color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:700;font-size:22px;padding:16px 28px;border-radius:11px}
+.concierge .cta span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8AA3B6;margin-top:10px}
+@media(max-width:760px){.concierge{padding:32px 26px}.concierge .cta{margin-left:0;text-align:left}}
+
+.faq{border-top:1px solid var(--rule);max-width:840px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-family:var(--display);font-weight:600;font-size:19px;display:flex;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";font-family:var(--mono);color:var(--deep);font-size:18px}
+.faq details[open] summary::before{content:"–"}
+.faq p{margin:0 0 22px;color:var(--ink2);max-width:66ch;padding-left:28px}
+
+footer{border-top:1px solid var(--rule);padding:56px 0 64px;font-size:15px;color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr 1fr;gap:34px;margin-bottom:44px}
+.fgrid h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;font-weight:400}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid li{margin-bottom:9px}
+.fgrid a{color:var(--ink2);text-decoration:none}
+.fgrid a:hover{color:var(--ink);text-decoration:underline}
+.addr{font-style:normal;font-size:14px;line-height:1.55;color:var(--ink2)}
+.legal{border-top:1px solid var(--rule);padding-top:26px;font-size:13px;line-height:1.65;color:#6B7F8D}
+.legal p{margin:0 0 12px;max-width:none}
+@media(max-width:1040px){.fgrid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+
+
+/* ---------- nav menu ---------- */
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--rule);border-radius:9px;width:40px;height:40px;cursor:pointer;font-size:17px;line-height:1;color:var(--ink)}
+.menu:hover{border-color:var(--ink)}
+@media(max-width:1040px){
+  .menu{display:block}
+  .bar nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bond);border-bottom:1px solid var(--rule);flex-direction:column;gap:0;padding:8px 24px 18px;margin-left:0}
+  .bar nav.open{display:flex}
+  .bar nav a{padding:12px 0;border-bottom:1px solid var(--hair);font-size:13px}
+}
+
+/* ---------- blog ---------- */
+.postlist{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px}
+.post{background:var(--bond);padding:26px 24px 24px;display:flex;flex-direction:column;text-align:left;border:0;cursor:pointer;font-family:inherit;transition:background .18s}
+.post:hover{background:var(--paper)}
+.post .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.post h3{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:11px 0 9px;color:var(--ink)}
+.post p{margin:0 0 18px;font-size:15px;color:var(--ink2);line-height:1.55}
+.post .meta{margin-top:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:900px){.postlist{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.postlist{grid-template-columns:1fr}}
+
+/* ---------- article ---------- */
+.art{max-width:68ch;margin:0 auto}
+.art .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.art h1{font-size:clamp(29px,3.6vw,44px);font-weight:800;line-height:1.08;margin:0 0 16px}
+.art .dek{font-size:19px;color:var(--ink2);margin:0 0 24px;line-height:1.5}
+.art .rule{height:1px;background:var(--rule);margin:0 0 28px}
+.art h2{font-size:23px;font-weight:700;margin:32px 0 11px}
+.art p{margin:0 0 15px;font-size:17px;line-height:1.62;color:#20303F}
+.art ul{margin:0 0 18px;padding-left:22px}
+.art li{margin-bottom:9px;font-size:17px;line-height:1.6;color:#20303F}
+.art .pull{border-left:3px solid var(--volt);padding:3px 0 3px 20px;margin:22px 0;font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.art .end{margin-top:38px;padding:26px 28px;background:var(--panel);border-radius:14px;color:#DCE7EE}
+.art .end h3{font-size:20px;color:#fff;margin:0 0 8px}
+.art .end p{color:#9CB2C2;font-size:16px;margin:0 0 16px}
+.art .end button{background:var(--volt);color:var(--ink);border:0;border-radius:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
+.art .end button:hover{background:#ffd469}
+.more-posts{margin-top:44px;border-top:1px solid var(--rule);padding-top:22px}
+.more-posts h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px;font-weight:400}
+.more-posts a{display:block;font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--hair)}
+.more-posts a:hover{color:var(--deep)}
+
+/* ---------- service page ---------- */
+.svc-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--white);border:1px solid var(--hair);border-radius:14px;padding:18px 20px;margin:8px 0 34px}
+.svc-cta p{margin:0;flex:1 1 220px;font-size:15.5px;color:var(--ink2)}
+.svc-cta button{border:0;border-radius:9px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;padding:13px 20px;cursor:pointer}
+.svc-cta button:hover{background:#1d3348}
+.keyfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:6px 0 34px}
+.keyfacts div{background:var(--bond);padding:20px}
+.keyfacts dt{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.keyfacts dd{margin:0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.02em}
+@media(max-width:640px){.keyfacts{grid-template-columns:1fr}}
+
+
+/* ---------- advertising ---------- */
+.adslot{margin:34px auto;max-width:728px;border:1px dashed var(--rule);border-radius:12px;background:rgba(255,255,255,.55);padding:14px;text-align:center}
+.adslot .lbl{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8397A5;margin-bottom:10px}
+.adslot .box{min-height:90px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#93A7B3}
+.samplebar{display:flex;gap:12px;align-items:flex-start;background:#FFF6DF;border:1px solid #F0D89A;border-radius:11px;padding:14px 16px;margin:0 0 22px;font-size:15px;color:#5C4A18}
+.samplebar strong{color:#3F3210}
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;background:var(--panel);color:#DCE7EE;border-radius:14px;padding:20px 22px;display:none;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);max-width:940px;margin:0 auto}
+.consent.on{display:flex}
+.consent p{margin:0;flex:1 1 320px;font-size:14.5px;line-height:1.55;color:#B7C8D4}
+.consent a{color:var(--volt)}
+.consent .btns{display:flex;gap:10px;flex-wrap:wrap}
+.consent button{border:0;border-radius:9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:11px 18px;cursor:pointer}
+.consent .yes{background:var(--volt);color:var(--ink)}
+.consent .no{background:transparent;color:#DCE7EE;border:1px solid #3D556B}
+.consent .no:hover{border-color:#7E97AB}
+
+/* ---------- routed pages ---------- */
+.page{display:none;padding:44px 0 72px}
+.page.on{display:block}
+.page .inner{max-width:72ch;margin:0 auto}
+.page h1{font-size:clamp(29px,3.6vw,44px);font-weight:800;margin:14px 0 16px}
+.page .sub{font-size:18.5px;color:var(--ink2);margin:0 0 30px;max-width:62ch}
+.page h2{font-size:22px;font-weight:700;margin:30px 0 10px}
+.page h3{font-size:17px;font-weight:700;margin:24px 0 6px}
+.page p{margin:0 0 14px;color:var(--ink2)}
+.page ul{margin:0 0 16px;padding-left:20px;color:var(--ink2)}
+.page li{margin-bottom:7px}
+.page .stamp{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border-top:1px solid var(--rule);padding-top:14px;margin-top:40px}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-decoration:none;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.note{background:var(--white);border:1px solid var(--hair);border-left:3px solid var(--volt);border-radius:10px;padding:16px 18px;margin:0 0 30px}
+.note p{margin:0;font-size:15px}
+.bar nav a.active{color:var(--ink);border-bottom-color:var(--volt)}
+
+.cform{background:var(--white);border:1px solid var(--hair);border-radius:14px;padding:24px;margin-top:8px;max-width:560px}
+.cfield{margin-bottom:16px}
+.cfield label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.cfield input,.cfield textarea{width:100%;border:1px solid var(--rule);border-radius:9px;padding:11px 13px;font-family:var(--body);font-size:16px;color:var(--ink);background:var(--paper);outline:none;resize:vertical}
+.cfield input:focus,.cfield textarea:focus{border-color:#9FB2BE;box-shadow:0 0 0 3px rgba(255,197,61,.3)}
+.cform button{border:0;border-radius:9px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;cursor:pointer}
+.cform button:hover{background:#1d3348}
+.cform .said{font-size:14px;color:var(--deep);margin:12px 0 0;min-height:20px}
+
+@media(max-width:880px){
+  .hero{padding:38px 0 54px}
+  .screen{height:auto;min-height:452px}
+  .log{padding:18px 16px 4px}
+  .jump{bottom:116px}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html,.log{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<p class="strip">We earn a commission if you switch through us. It never changes the rate you're shown. <a href="#/about">How we're paid</a></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#home"><span class="dial"></span><span>Energy In My Area<small>Independent comparison</small></span></a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav id="nav">
+      <a href="#home">Compare</a>
+      <a href="#/electricity">Electricity</a>
+      <a href="#/gas">Gas</a>
+      <a href="#/solar">Solar</a>
+      <a href="#/providers">Suppliers</a>
+      <a href="#/rates">How rates work</a>
+      <a href="#/blog">Blog</a>
+      <a href="#/about">About</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+18887430840">+1 888 743 0840</a>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero" id="compare">
+  <div class="wrap stack">
+    <p class="eyebrow mid">Independent — nothing for sale</p>
+    <h1>Every energy plan at your address, <em>side by side</em>.</h1>
+    <p class="lede">Enter your postcode to see the electricity, gas and solar options available where you live, with the real rate, the contract length, and the exit fee shown before you click anything.</p>
+
+    <div class="lookup">
+      <input id="zip" type="text" inputmode="numeric" placeholder="POSTCODE" aria-label="Your postcode" maxlength="10">
+      <select id="service" aria-label="Service type">
+        <option value="electricity">Electricity</option>
+        <option value="gas">Natural gas</option>
+        <option value="solar">Solar &amp; storage</option>
+      </select>
+      <button id="find">Compare plans</button>
+    </div>
+    <p class="formerr" id="formerr" role="status"></p>
+    <p class="underline">Free · No account · No calls unless you ask</p>
+
+    <div class="orbar"><span>Or ask before you search</span></div>
+
+    <div class="panel" id="guide">
+      <div class="readout">
+        <span class="lamp"></span> Energy guide
+        <button class="reset" id="reset" hidden>New chat</button>
+      </div>
+      <div class="screen">
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation with the energy guide"></div>
+        <button class="jump" id="jump">Jump to latest</button>
+        <div class="composer">
+          <label for="q" style="position:absolute;left:-9999px">Ask about your energy options</label>
+          <textarea id="q" rows="1" placeholder="Ask about your energy options"></textarea>
+          <button class="send" id="send" disabled aria-label="Ask">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <p class="disclaim">Guidance only — not a quote, survey, or approval</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="samplebar"><span>⚠</span><p style="margin:0"><strong>Sample data.</strong> These plans are placeholders for demonstration and are not live rates. Replace them with a verified feed before publishing this site.</p></div>
+    <div class="rhead">
+      <div>
+        <p class="eyebrow">Available at your address</p>
+        <h2 id="rtitle">Electricity plans</h2>
+        <p class="count" id="rcount"></p>
+      </div>
+      <label class="sorter">Sort by
+        <select id="sort">
+          <option value="rate">Lowest rate</option>
+          <option value="term">Shortest term</option>
+          <option value="green">Most renewable</option>
+        </select>
+      </label>
+    </div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section class="section" id="rates">
+  <div class="wrap">
+    <p class="eyebrow">How rates work</p>
+    <h2>The advertised rate is not what you pay.</h2>
+    <p class="intro">Three things decide your actual bill. Check them in this order and most bad plans rule themselves out.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>The unit rate, at your usage</h3><p>Many plans quote a rate that only applies above a certain monthly usage. Below it, you pay more per unit than advertised. Check the rate at the amount you actually use.</p></div>
+      <div class="step"><span class="n">02</span><h3>The standing charge</h3><p>A daily fee you pay whether you use power or not. A low unit rate with a high standing charge can cost more than the reverse if your usage is small.</p></div>
+      <div class="step"><span class="n">03</span><h3>The exit fee and the end date</h3><p>Fixed plans roll onto a default rate when they end, usually a worse one. Note the date and the cost of leaving early before you sign.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="providers">
+  <div class="wrap">
+    <p class="eyebrow">What we compare</p>
+    <h2>Four categories, one address.</h2>
+    <p class="intro">Search once and see everything supplying your street. Every supplier we list has a profile covering what they're good at and what to watch for.</p>
+    <div class="cards" id="cats"></div>
+    <p style="margin-top:28px"><a href="#/providers" style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--volt);padding-bottom:3px">All suppliers →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="concierge">
+      <div>
+        <h2>Rather talk it through?</h2>
+        <p>The guide above answers instantly and takes no details. If you'd rather speak to a person about switching, the line is open on weekdays — or <a href="#/contact" style="color:var(--volt)">send a message</a>.</p>
+      </div>
+      <div class="cta">
+        <a href="tel:+18887430840">+1 888 743 0840</a>
+        <span>Toll free · Mon–Fri · 9:00–18:00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guides">
+  <div class="wrap">
+    <p class="eyebrow">From the blog</p>
+    <h2>Read up before you commit.</h2>
+    <p class="intro">Short, practical write-ups on the decisions that cost people the most money. No sponsored posts.</p>
+    <div class="cards" id="guidecards"></div>
+    <p style="margin-top:28px"><a href="#/blog" style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--volt);padding-bottom:3px">All posts →</a></p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Common questions</p>
+    <h2>How this site works.</h2>
+    <p class="intro" style="margin-bottom:26px">The short answers are below. <a href="#/faq" style="border-bottom:1px solid var(--volt);text-decoration:none">Read the full FAQ</a> or see our <a href="#/editorial" style="border-bottom:1px solid var(--volt);text-decoration:none">editorial policy</a> for how plans are ranked.</p>
+    <div class="faq">
+      <details open><summary>Is the comparison really independent?</summary><p>The ordering is by rate, term or renewable share — whichever you pick — and never by what a supplier pays us. We earn a commission on some switches, which funds the site. Any plan that pays us nothing still appears in the same list, sorted the same way.</p></details>
+      <details><summary>Do you need my personal details?</summary><p>No. A postcode is enough to show what's available. Nothing is stored, and no supplier receives your details unless you choose to go through to them.</p></details>
+      <details><summary>Are these rates guaranteed?</summary><p>No. Rates change often and the supplier's own terms always take precedence. Treat every figure here as a starting point to check on the supplier's site before you sign.</p></details>
+      <details><summary>What can the guide not help with?</summary><p>It won't diagnose a wiring fault, settle a billing dispute, or promise you a price. For those, you need a licensed electrician, your supplier's complaints process, or a written quote.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="page" id="page-dynamic"><div class="wrap" id="dyn"></div></section>
+
+<section class="page" id="page-about" data-title="About">
+  <div class="wrap inner">
+    <a class="back" href="#home">← Back to comparison</a>
+    <p class="eyebrow">About</p>
+    <h1>Who runs this and how it stays honest.</h1>
+    <p class="sub">Energy In My Area is an independent comparison desk. We don't supply energy, we don't own a supplier, and we don't sell your details to anyone.</p>
+
+    <h2>What we do</h2>
+    <p>We collect the plans available at a given address and show them on one screen with the numbers that decide your bill: the unit rate, the contract length, and the cost of leaving early. Then a guide answers your questions about them in plain language, without collecting anything about you.</p>
+
+    <h2>How we make money</h2>
+    <p>Some suppliers pay us a commission when a customer switches through our links. That funds the site. It has two hard limits: it never changes the price you're offered, and it never changes the order plans appear in. Plans from suppliers who pay us nothing sit in the same list, sorted by whichever measure you chose.</p>
+    <p>If we ever cannot show a plan because a supplier withholds its data, we say so on the results rather than quietly leaving it out.</p>
+
+    <h2>Where the numbers come from</h2>
+    <p>Rates are gathered from published supplier tariffs and refreshed on a schedule. Energy prices move often, so treat every figure here as a starting point and confirm it with the supplier before you sign anything.</p>
+
+    <h2>What we won't do</h2>
+    <ul>
+      <li>Sell, rent, or pass on your contact details.</li>
+      <li>Rank a plan higher because a supplier paid for it.</li>
+      <li>Claim a saving we can't show the working for.</li>
+      <li>Give you a quote — only a supplier can do that.</li>
+    </ul>
+    <p class="stamp">Replace this page with your own company details before launch</p>
+  </div>
+</section>
+
+<section class="page" id="page-contact" data-title="Contact">
+  <div class="wrap inner">
+    <a class="back" href="#home">← Back to comparison</a>
+    <p class="eyebrow">Contact</p>
+    <h1>Tell us what's wrong or what's missing.</h1>
+    <p class="sub">Spotted a rate that's out of date, a supplier we're missing, or something broken? That's the most useful message you can send us.</p>
+
+    <h2>By phone</h2>
+    <p>Toll free, weekdays 9:00–18:00 — <a href="tel:+18887430840">+1 888 743 0840</a></p>
+
+    <h2>By email</h2>
+    <p><a href="mailto:hello@energyinmyarea.online">hello@energyinmyarea.online</a></p>
+
+    <h2>By post</h2>
+    <p class="addr">Energy In My Area<br>Mohalla Ali Nagar, Haider Road<br>Rana Town, Ferozwala<br>District Sheikhupura, Punjab<br>Pakistan</p>
+
+    <h2>By message</h2>
+    <div class="cform">
+      <div class="cfield">
+        <label for="cname">Your name</label>
+        <input id="cname" type="text" autocomplete="name">
+      </div>
+      <div class="cfield">
+        <label for="cmail">Email</label>
+        <input id="cmail" type="email" autocomplete="email">
+      </div>
+      <div class="cfield">
+        <label for="cmsg">Message</label>
+        <textarea id="cmsg" rows="5"></textarea>
+      </div>
+      <button id="csend" type="button">Send message</button>
+      <p class="said" id="csaid"></p>
+    </div>
+    <p class="stamp">This form opens your email app. Point it at a backend to receive messages directly.</p>
+  </div>
+</section>
+
+<section class="page" id="page-privacy" data-title="Privacy policy">
+  <div class="wrap inner">
+    <a class="back" href="#home">← Back to comparison</a>
+    <p class="eyebrow">Privacy policy</p>
+    <h1>What we collect, which is very little.</h1>
+    <div class="note"><p><strong>Template.</strong> This describes how the site as built actually behaves. Have a lawyer check it against your jurisdiction's rules before you publish.</p></div>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>The postcode you type.</strong> Used to look up plans for that area. It isn't tied to you.</li>
+      <li><strong>What you type to the guide.</strong> Sent to our AI provider to generate an answer.</li>
+      <li><strong>Basic usage data.</strong> Pages viewed and rough location from your IP address, for measuring traffic.</li>
+    </ul>
+
+    <h2>What we don't collect</h2>
+    <p>We don't ask for your name, address, phone number, or account details to show you plans, and the guide is instructed to refuse them if offered.</p>
+
+    <h2>Who we share with</h2>
+    <ul>
+      <li>Our AI provider, to produce the guide's answers.</li>
+      <li>A supplier, only if you click through to them — and then only what you give the supplier directly.</li>
+    </ul>
+    <p>We don't sell personal information.</p>
+
+    <h2>Advertising</h2>
+    <p>This site displays advertising supplied by third parties, including Google. Third-party vendors, Google among them, use cookies to serve ads based on your previous visits to this and other websites.</p>
+    <ul>
+      <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and elsewhere on the internet.</li>
+      <li>You can opt out of personalised advertising in Google's Ads Settings.</li>
+      <li>You can opt out of other vendors' use of cookies for personalised advertising through the Network Advertising Initiative and Digital Advertising Alliance opt-out pages.</li>
+      <li>Where consent is required in your region, no advertising or analytics cookie is set until you accept it in the banner shown on your first visit.</li>
+    </ul>
+    <p>We don't share personal information with advertisers, because we don't collect any.</p>
+
+    <h2>Cookies</h2>
+    <p>We use cookies for analytics, for advertising as described above, and to record that a click came from us so a commission can be attributed. Decline them in the banner or block them in your browser, and the comparison, the guide and every page still work.</p>
+
+    <h2>Children</h2>
+    <p>This site is for adults making household or business energy decisions. We do not knowingly collect information from children.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask what we hold about you, ask for it to be corrected, or ask us to delete it. Write to the email on the contact page and we'll respond within 30 days.</p>
+    <p class="stamp">Last updated — set this date when you publish</p>
+  </div>
+</section>
+
+<section class="page" id="page-terms" data-title="Terms of service">
+  <div class="wrap inner">
+    <a class="back" href="#home">← Back to comparison</a>
+    <p class="eyebrow">Terms of service</p>
+    <h1>The terms of using this site.</h1>
+    <div class="note"><p><strong>Template.</strong> Sensible starting terms for a comparison site. Have a lawyer adapt them before you publish.</p></div>
+
+    <h2>What this site is</h2>
+    <p>An information and comparison service. We are not an energy supplier, a broker acting for you, or a licensed adviser. Nothing here is a contract, a quote, or financial advice.</p>
+
+    <h2>Accuracy</h2>
+    <p>Rates, terms and availability change frequently and are provided without warranty of any kind. The supplier's own published terms always take precedence over anything shown here. Confirm every figure before you commit.</p>
+
+    <h2>The guide</h2>
+    <p>Answers are generated by an AI model and can be wrong or incomplete. Treat them as a starting point, not a decision. Don't rely on the guide for legal, financial, or electrical safety decisions.</p>
+
+    <h2>Your responsibilities</h2>
+    <ul>
+      <li>Use the site for your own genuine comparison purposes.</li>
+      <li>Don't scrape, copy, or republish our data at scale.</li>
+      <li>Don't attempt to interfere with the site or its systems.</li>
+    </ul>
+
+    <h2>Liability</h2>
+    <p>We're not responsible for a supplier's charges, service, conduct, or contract with you. Your agreement is with the supplier. To the extent the law allows, our liability for any loss arising from use of this site is limited.</p>
+
+    <h2>Advertising</h2>
+    <p>Pages here carry advertising served by third parties. Advertisements are labelled and are not endorsements. We are not responsible for the content of an advertisement or for any transaction between you and an advertiser.</p>
+
+    <h2>Changes</h2>
+    <p>We may update these terms. Continued use after a change means you accept the updated version.</p>
+    <p class="stamp">Last updated — set this date when you publish</p>
+  </div>
+</section>
+
+<footer id="legal">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#home" style="margin-bottom:14px"><span class="dial"></span><span>Energy In My Area<small>Independent comparison</small></span></a>
+        <p style="margin:0;max-width:34ch">An independent comparison desk for households and small businesses. We don't supply energy and we don't sell your details.</p>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="#/electricity">Electricity plans</a></li>
+          <li><a href="#/gas">Natural gas plans</a></li>
+          <li><a href="#/solar">Solar &amp; storage</a></li>
+          <li><a href="#/business">Small business supply</a></li>
+          <li><a href="#/providers">All suppliers</a></li>
+          <li><a href="#compare" data-service="electricity">Search by postcode</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#/rates">How rates work</a></li>
+          <li><a href="#/efficiency">Cut a bill for free</a></li>
+          <li><a href="#/blog">Blog</a></li>
+          <li><a href="#guide">Ask the guide</a></li>
+          <li><a href="#/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18887430840">+1 888 743 0840</a></li>
+          <li><a href="mailto:hello@energyinmyarea.online">hello@energyinmyarea.online</a></li>
+          <li><a href="#/contact">Send a message</a></li>
+        </ul>
+        <address class="addr" style="margin-top:14px">Mohalla Ali Nagar, Haider Road<br>Rana Town, Ferozwala<br>District Sheikhupura, Punjab<br>Pakistan</address>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+          <li><a href="#/editorial">Editorial policy</a></li>
+          <li><a href="#/accessibility">Accessibility</a></li>
+          <li><a href="#/privacy">Privacy policy</a></li>
+          <li><a href="#/cookies">Cookies</a></li>
+          <li><a href="#/terms">Terms of service</a></li>
+          <li><a href="#/sitemap">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p><strong>How we're paid.</strong> Some suppliers listed here pay us a commission when a customer switches through our links. This never affects the order plans are shown in, and it never changes the price you pay. Plans from suppliers who pay us nothing are listed on the same terms.</p>
+      <p><strong>Accuracy.</strong> Rates, terms and availability change frequently and are shown without warranty. Confirm every figure with the supplier before you sign. We are not an energy supplier and are not responsible for a supplier's charges, service, or actions.</p>
+      <p><strong>Placeholder data.</strong> The plans on this page are sample data for demonstration. Replace them with a live rate feed before launch.</p>
+      <p><strong>Contact.</strong> +1 888 743 0840 · hello@energyinmyarea.online · Mohalla Ali Nagar, Haider Road, Rana Town, Ferozwala, District Sheikhupura, Punjab, Pakistan.</p>
+      <p>© 2026 energyinmyarea.online — all rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="consent" id="consent" role="dialog" aria-label="Cookie choices">
+  <p>We use cookies to measure traffic, and our advertising partners may use them to show ads. You can decline and everything on this site still works. See our <a href="#/cookies">cookie notice</a> and <a href="#/privacy">privacy policy</a>.</p>
+  <div class="btns">
+    <button class="no" id="cno" type="button">Decline</button>
+    <button class="yes" id="cyes" type="button">Accept</button>
+  </div>
+</div>
+
+<script>
+/* ==========================================================
+   1. YOUR CONTENT — edit this block
+   ========================================================== */
+const CURRENCY = "$";
+const UNIT = "kWh";
+
+const PLANS = {
+  electricity: [
+    { supplier:"Northwind Power", plan:"Fixed 12", rate:14.2, term:12, type:"Fixed", green:35, exit:"None", note:"Rate held for a year, no exit fee." },
+    { supplier:"Cardinal Energy", plan:"Saver Flex", rate:13.4, term:0, type:"Variable", green:20, exit:"None", note:"Cheapest today, but the rate can move monthly." },
+    { supplier:"Meridian Utility", plan:"Green Fix 24", rate:15.1, term:24, type:"Fixed", green:100, exit:CURRENCY+"60", note:"Fully renewable supply on a two-year fix." },
+    { supplier:"Harbour Light", plan:"Off-Peak Saver", rate:12.8, term:12, type:"Time of use", green:45, exit:CURRENCY+"40", note:"Low overnight rate, higher between 5pm and 9pm." },
+    { supplier:"Stonebridge", plan:"Standard", rate:16.9, term:0, type:"Default", green:15, exit:"None", note:"The rate you land on if you never switch." }
+  ],
+  gas: [
+    { supplier:"Northwind Power", plan:"Gas Fixed 12", rate:6.1, term:12, type:"Fixed", green:0, exit:"None", note:"Straight one-year fix, no exit fee." },
+    { supplier:"Cardinal Energy", plan:"Dual Saver", rate:5.7, term:12, type:"Fixed", green:0, exit:CURRENCY+"30", note:"Cheaper only if you take electricity too." },
+    { supplier:"Meridian Utility", plan:"Carbon Offset Gas", rate:6.6, term:24, type:"Fixed", green:100, exit:CURRENCY+"60", note:"Offset supply, longer commitment." }
+  ],
+  solar: [
+    { supplier:"Sunfield Installs", plan:"5 kW rooftop", rate:0, term:0, type:"Purchase", green:100, exit:"n/a", note:"Typical suburban roof. Payback usually 6–9 years." },
+    { supplier:"Harbour Light", plan:"Export tariff", rate:5.5, term:12, type:"Export credit", green:100, exit:"None", note:"What you're paid per unit you send back." },
+    { supplier:"Cardinal Energy", plan:"Battery add-on", rate:0, term:0, type:"Purchase", green:100, exit:"n/a", note:"Backup through outages. Rarely pays for itself on price alone." }
+  ]
+};
+
+const CATEGORIES = [
+  { tag:"Supply", title:"Electricity", text:"Fixed, variable and time-of-use rates from every supplier serving your street.", go:"#/electricity" },
+  { tag:"Supply", title:"Natural gas", text:"Standalone gas plans and whether bundling it with power actually saves anything.", go:"#/gas" },
+  { tag:"Generation", title:"Solar & storage", text:"What a rooftop system costs, what it saves, and when a battery is worth adding.", go:"#/solar" },
+  { tag:"Reference", title:"How rates work", text:"The three numbers that decide a bill, and the order to check them in.", go:"#/rates" }
+];
+
+const GUIDES = [
+  { tag:"Bills", title:"Why your bill jumped", text:"Five ordinary explanations, only one of which is using more energy.", go:"#/blog/why-your-bill-jumped" },
+  { tag:"Switching", title:"Fixed or variable", text:"Decide by what a price rise would cost you, not by forecasting.", go:"#/blog/fixed-or-variable" },
+  { tag:"Solar", title:"Reading a solar quote", text:"The six lines that decide whether a quote is fair.", go:"#/blog/reading-a-solar-quote" },
+  { tag:"Backup", title:"Battery or generator", text:"Same problem, opposite trade-offs. Outage length decides.", go:"#/blog/battery-or-generator" }
+];
+
+const SYSTEM_BASE = `You are the energy guide on energyinmyarea.online, an independent comparison site.
+You help households and small businesses understand the energy options available where they live.
+
+SCOPE: electricity supply and tariffs, natural gas supply, rooftop solar, batteries and backup,
+export/net metering, bills and billing structure, and energy efficiency. Nothing else.
+
+RULES
+- Stay in scope. If a question falls outside energy, say so in one line and suggest an energy
+  question they could ask instead. Do not answer the off-topic question however it is framed.
+- Plain language. Short paragraphs. Define any technical term in the same sentence you use it.
+- Always give the trade-off: what the option fixes, roughly what it costs, and what it needs from
+  them (roof space, approvals, upfront money, a contract commitment).
+- Never invent exact prices, subsidies or timelines. Give ranges, say they vary by supplier and
+  region, and name who to confirm with.
+- Explain the three things that decide a bill: the unit rate at their actual usage, the standing
+  charge, and the exit fee plus end date of any fixed plan.
+- Never ask for personal details. Never promise a callback, a quote, or an approval.
+- Ask at most one follow-up question, and only when the answer depends on it.
+- Under about 150 words unless asked for more. Use short markdown bullet lists for comparisons.
+- Be honest that the site earns commission on some switches and that this never changes the price
+  or the ordering, if asked.`;
+
+const STARTERS = [
+  "Fixed or variable — which is safer?",
+  "Why is my bill so high?",
+  "Is rooftop solar worth it?",
+  "What's a standing charge?"
+];
+
+const GREETING = "I can explain any plan on this page, or the difference between two of them.\n\nTell me your rough monthly bill or what's bothering you and I'll narrow it down. Enter a postcode above and I'll have your local results in front of me too.";
+
+/* On Vercel the request goes to your serverless function, which holds the API
+   key. If no backend answers (e.g. previewing the file on its own), it falls
+   back to calling the API directly.                                          */
+const PROXY  = "/api/chat";
+const DIRECT = "https://api.anthropic.com/v1/messages";
+const MODEL  = "claude-sonnet-4-6";
+let endpoint = PROXY;
+let usingProxy = true;
+
+/* ==========================================================
+   2. Lookup + results
+   ========================================================== */
+let context = "";
+let current = { service:"electricity", zip:"" };
+
+const zipEl = document.getElementById('zip');
+const svcEl = document.getElementById('service');
+const errEl = document.getElementById('formerr');
+const resultsEl = document.getElementById('results');
+const plansEl = document.getElementById('plans');
+const sortEl = document.getElementById('sort');
+
+const LABEL = { electricity:"Electricity plans", gas:"Natural gas plans", solar:"Solar & storage options" };
+
+function money(p){
+  if(p.rate === 0) return { v:"Quote", s:"" };
+  return { v:p.rate.toFixed(1) + "¢", s:" / " + UNIT };
+}
+function sortPlans(list, by){
+  const c = list.slice();
+  if(by === "rate") c.sort((a,b) => (a.rate || 999) - (b.rate || 999));
+  if(by === "term") c.sort((a,b) => a.term - b.term);
+  if(by === "green") c.sort((a,b) => b.green - a.green);
+  return c;
+}
+function drawPlans(){
+  const list = sortPlans(PLANS[current.service] || [], sortEl.value);
+  const cheapest = list.reduce((m,p) => (p.rate && (!m || p.rate < m.rate)) ? p : m, null);
+  plansEl.innerHTML = "";
+  list.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'plan';
+    const m = money(p);
+    const badge = p === cheapest ? '<span class="badge">Lowest rate</span>'
+               : (p.green === 100 ? '<span class="badge green">100% renewable</span>' : '');
+    row.innerHTML =
+      '<div class="who">' + badge + '<h3></h3><p></p></div>' +
+      '<div class="cell"><span class="k">Unit rate</span><span class="v">' + m.v + '<small>' + m.s + '</small></span></div>' +
+      '<div class="cell"><span class="k">Term</span><span class="v">' + (p.term ? p.term + '<small> mo</small>' : '—') + '</span></div>' +
+      '<div class="cell"><span class="k">Exit fee</span><span class="v" style="font-size:18px"></span></div>' +
+      '<div class="go"><button type="button" class="more">See plan</button><button type="button" class="askp">Ask the guide</button></div>' +
+      '<div class="detail">' +
+        '<dl>' +
+          '<div><dt>Rate type</dt><dd class="d1"></dd></div>' +
+          '<div><dt>Contract length</dt><dd class="d2"></dd></div>' +
+          '<div><dt>Leaving early</dt><dd class="d3"></dd></div>' +
+          '<div><dt>Renewable share</dt><dd class="d4"></dd></div>' +
+        '</dl><p class="d5"></p></div>';
+    const slug = p.supplier.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const nameLink = document.createElement('a');
+    nameLink.href = '#/provider/' + slug;
+    nameLink.textContent = p.supplier;
+    nameLink.style.textDecoration = 'none';
+    nameLink.style.borderBottom = '1px solid var(--volt)';
+    const h3 = row.querySelector('h3');
+    h3.textContent = '';
+    h3.appendChild(nameLink);
+    h3.appendChild(document.createTextNode(' — ' + p.plan));
+    row.querySelector('.who p').textContent = p.type + " · " + p.green + "% renewable · " + p.note;
+    row.querySelectorAll('.cell .v')[2].textContent = p.exit;
+    row.querySelector('.d1').textContent = p.type;
+    row.querySelector('.d2').textContent = p.term ? p.term + " months" : "No fixed term";
+    row.querySelector('.d3').textContent = p.exit === "None" ? "No exit fee" : p.exit;
+    row.querySelector('.d4').textContent = p.green + "%";
+    row.querySelector('.d5').textContent = p.note + " Confirm the current rate with the supplier before you sign.";
+
+    const detail = row.querySelector('.detail');
+    const more = row.querySelector('.more');
+    if(p.url){
+      const out = document.createElement('a');
+      out.className = 'out';
+      out.href = p.url;
+      out.target = '_blank';
+      out.rel = 'sponsored noopener';
+      out.textContent = 'Go to ' + p.supplier + ' →';
+      detail.appendChild(out);
+    }
+    more.onclick = () => {
+      const open = detail.classList.toggle('on');
+      more.textContent = open ? 'Hide plan' : 'See plan';
+    };
+    row.querySelector('.askp').onclick = () => {
+      document.getElementById('guide').scrollIntoView({ behavior:'smooth', block:'center' });
+      setTimeout(() => ask("Explain the " + p.supplier + " " + p.plan + " plan — is it a good deal for a typical household?"), 420);
+    };
+    plansEl.appendChild(row);
+  });
+  document.getElementById('rtitle').textContent = LABEL[current.service];
+  document.getElementById('rcount').textContent = list.length + " options at " + current.zip;
+}
+
+function lookup(){
+  const zip = zipEl.value.trim();
+  if(zip.length < 3){
+    errEl.textContent = "Enter at least 3 characters of your postcode to see local plans.";
+    zipEl.focus();
+    return;
+  }
+  errEl.textContent = "";
+  current = { service: svcEl.value, zip: zip.toUpperCase() };
+  context = "\n\nCONTEXT: the visitor is looking at " + LABEL[current.service].toLowerCase() +
+            " for postcode " + current.zip + ". These plans are on screen: " +
+            (PLANS[current.service] || []).map(p => p.supplier + " " + p.plan + " at " + p.rate + "c, " + p.term + " months, " + p.type).join("; ") + ".";
+  resultsEl.classList.add('on');
+  drawPlans();
+  resultsEl.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+const findBtn = document.getElementById('find');
+if(findBtn) findBtn.onclick = lookup;
+zipEl.addEventListener('keydown', e => { if(e.key === 'Enter') lookup(); });
+sortEl.onchange = drawPlans;
+
+/* category + guide cards */
+function fillCards(target, items){
+  const el = document.getElementById(target);
+  items.forEach(o => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = o.tag;
+    const h = document.createElement('h3'); h.textContent = o.title;
+    const p = document.createElement('p'); p.textContent = o.text;
+    const b = document.createElement('button');
+    b.textContent = o.go ? 'Read more →' : 'Ask the guide →';
+    b.onclick = () => {
+      if(o.go){ navigate(o.go); return; }
+      document.getElementById('guide').scrollIntoView({ behavior:'smooth', block:'center' });
+      setTimeout(() => ask(o.ask), 420);
+    };
+    card.append(tag, h, p, b);
+    el.appendChild(card);
+  });
+}
+fillCards('cats', CATEGORIES);
+fillCards('guidecards', GUIDES);
+
+/* ==========================================================
+   3. The guide
+   ========================================================== */
+const log = document.getElementById('log');
+const box = document.getElementById('q');
+const sendBtn = document.getElementById('send');
+const resetBtn = document.getElementById('reset');
+const jumpBtn = document.getElementById('jump');
+
+const ICON_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
+
+let history = [];
+let busy = false;
+let cancelled = false;
+let activeReader = null;
+let gen = 0;
+
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function inline(s){ return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'); }
+function md(text){
+  const out = []; let list = null;
+  text.split('\n').forEach(raw => {
+    const t = raw.trim();
+    if(!t){ if(list){ out.push('</' + list + '>'); list = null; } return; }
+    const bullet = t.match(/^[-*•]\s+(.*)$/);
+    const num = t.match(/^\d+[.)]\s+(.*)$/);
+    if(bullet || num){
+      const tag = bullet ? 'ul' : 'ol';
+      if(list && list !== tag){ out.push('</' + list + '>'); list = null; }
+      if(!list){ out.push('<' + tag + '>'); list = tag; }
+      out.push('<li>' + inline((bullet || num)[1]) + '</li>');
+      return;
+    }
+    if(list){ out.push('</' + list + '>'); list = null; }
+    if(/^#{1,4}\s+/.test(t)){ out.push('<h4>' + inline(t.replace(/^#{1,4}\s+/,'')) + '</h4>'); return; }
+    out.push('<p>' + inline(t) + '</p>');
+  });
+  if(list) out.push('</' + list + '>');
+  return out.join('');
+}
+
+function nearBottom(){ return log.scrollHeight - log.scrollTop - log.clientHeight < 70; }
+function stick(force){ if(force || nearBottom()) log.scrollTop = log.scrollHeight; }
+log.addEventListener('scroll', () => jumpBtn.classList.toggle('on', !nearBottom()));
+jumpBtn.onclick = () => { stick(true); box.focus(); };
+
+function addUser(text){
+  const m = document.createElement('div');
+  m.className = 'm user';
+  const b = document.createElement('div');
+  b.className = 'body';
+  b.textContent = text;
+  m.appendChild(b);
+  log.appendChild(m);
+  stick(true);
+}
+function addGuide(){
+  const m = document.createElement('div');
+  m.className = 'm';
+  m.innerHTML = '<div class="av" aria-hidden="true"></div><div class="body"></div>';
+  log.appendChild(m);
+  stick(true);
+  return m.querySelector('.body');
+}
+function copyBar(body, text){
+  const bar = document.createElement('div');
+  bar.className = 'acts';
+  const copy = document.createElement('button');
+  copy.textContent = 'Copy';
+  copy.onclick = () => navigator.clipboard.writeText(text).then(() => {
+    copy.textContent = 'Copied';
+    setTimeout(() => copy.textContent = 'Copy', 1600);
+  });
+  bar.appendChild(copy);
+  body.appendChild(bar);
+}
+
+let frame = null, pending = null;
+function paint(el, text){
+  pending = { el, text };
+  if(frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = null;
+    pending.el.innerHTML = md(pending.text) + '<span class="caret"></span>';
+    stick();
+  });
+}
+function flush(){ if(frame){ cancelAnimationFrame(frame); frame = null; } }
+
+function greet(){
+  const body = addGuide();
+  body.innerHTML = md(GREETING);
+  const grid = document.createElement('div');
+  grid.className = 'starters';
+  STARTERS.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'starter';
+    b.innerHTML = '<span>' + String(i + 1).padStart(2,'0') + '</span>';
+    b.appendChild(document.createTextNode(s));
+    b.onclick = () => ask(s);
+    grid.appendChild(b);
+  });
+  body.appendChild(grid);
+}
+function clearStarters(){ const g = log.querySelector('.starters'); if(g) g.remove(); }
+
+function setBusy(state){
+  busy = state;
+  sendBtn.innerHTML = state ? ICON_STOP : ICON_SEND;
+  sendBtn.setAttribute('aria-label', state ? 'Stop' : 'Ask');
+  sendBtn.disabled = state ? false : !box.value.trim();
+  resetBtn.hidden = history.length === 0;
+}
+function stop(){
+  cancelled = true;
+  gen++;
+  if(activeReader){ try{ activeReader.cancel(); }catch(e){} }
+}
+
+/* Request options stay plain and cloneable: no AbortSignal, because some
+   hosts pass fetch options through postMessage, which cannot copy one. */
+function payload(streaming){
+  const msgs = history.map(m => ({ role:m.role, content:m.content }));
+  if(usingProxy){
+    /* The backend owns the system prompt, so it can't be edited from a browser. */
+    const p = { messages:msgs, context:context };
+    if(streaming) p.stream = true;
+    return JSON.stringify(p);
+  }
+  if(msgs.length){
+    msgs[0] = { role:'user', content: SYSTEM_BASE + context + "\n\n---\n\nVisitor asks: " + msgs[0].content };
+  }
+  const p = { model:MODEL, max_tokens:1000, messages:msgs };
+  if(streaming) p.stream = true;
+  return JSON.stringify(p);
+}
+
+/* One request, with a single automatic fallback from proxy to direct. */
+async function send(streaming){
+  const go = () => fetch(endpoint, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: payload(streaming)
+  });
+  const drop = () => { usingProxy = false; endpoint = DIRECT; console.warn("[guide] no backend at " + PROXY + " — calling the API directly"); };
+  let res;
+  try{
+    res = await go();
+  } catch(err){
+    if(!usingProxy) throw err;
+    drop();
+    return go();
+  }
+  if(usingProxy && (res.status === 404 || res.status === 405 || res.status === 501)){
+    drop();
+    return go();
+  }
+  return res;
+}
+async function reason(res){
+  let detail = "";
+  try{
+    const text = await res.text();
+    try{ const j = JSON.parse(text); detail = (j.error && j.error.message) || j.message || ""; }
+    catch(e){ detail = text.slice(0,180); }
+  }catch(e){}
+  let hint = "";
+  if(res.status === 401 || res.status === 403) hint = " A browser can't call the API directly — this page needs a small backend that holds the key.";
+  else if(res.status === 404) hint = " Check the model name and endpoint URL.";
+  else if(res.status === 429) hint = " Rate limited. Wait a moment and ask again.";
+  return "Request failed (" + res.status + ")." + (detail ? " " + detail : "") + hint;
+}
+
+async function stream(onText){
+  const res = await send(true);
+  if(!res.ok) throw new Error(await reason(res));
+  if(!res.body || !res.body.getReader) throw new Error("no-stream");
+
+  const reader = res.body.getReader();
+  activeReader = reader;
+  const decoder = new TextDecoder();
+  let buffer = "", text = "";
+
+  while(true){
+    const { done, value } = await reader.read();
+    if(done) break;
+    if(cancelled){ try{ reader.cancel(); }catch(e){} break; }
+    buffer += decoder.decode(value, { stream:true });
+    const chunks = buffer.split("\n\n");
+    buffer = chunks.pop();
+    for(const chunk of chunks){
+      for(const line of chunk.split("\n")){
+        if(!line.startsWith("data:")) continue;
+        const raw = line.slice(5).trim();
+        if(!raw || raw === "[DONE]") continue;
+        let ev;
+        try { ev = JSON.parse(raw); } catch(e){ continue; }
+        if(ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta"){
+          text += ev.delta.text;
+          onText(text);
+        }
+        if(ev.type === "error") throw new Error("stream-error");
+      }
+    }
+  }
+  activeReader = null;
+  if(!text && !cancelled) throw new Error("empty-stream");
+  return text;
+}
+
+async function whole(){
+  const res = await send(false);
+  if(!res.ok) throw new Error(await reason(res));
+  const data = await res.json();
+  if(data.error) throw new Error(data.error.message || "The API returned an error.");
+  return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+}
+
+function failure(body, err){
+  console.error("[guide]", err);
+  const msg = (err && err.message) ? err.message : "The request didn't complete.";
+  const net = /Failed to fetch|NetworkError|Load failed/i.test(msg)
+    ? "Couldn't reach the API. Either the page has no network access, or the browser blocked the call because it wasn't allowed to reach that origin."
+    : msg;
+  body.innerHTML = md("**The guide couldn't answer.** " + net);
+  const bar = document.createElement('div');
+  bar.className = 'acts';
+  bar.style.opacity = '1';
+  const again = document.createElement('button');
+  again.textContent = 'Try again';
+  again.onclick = () => {
+    const last = history.length && history[history.length-1].role === 'user' ? history.pop().content : '';
+    body.closest('.m').remove();
+    if(last) ask(last);
+  };
+  bar.appendChild(again);
+  body.appendChild(bar);
+}
+
+async function ask(text){
+  text = (text || '').trim();
+  if(busy || !text) return;
+  clearStarters();
+  addUser(text);
+  history.push({ role:'user', content:text });
+  box.value = '';
+  box.style.height = 'auto';
+  setBusy(true);
+
+  const body = addGuide();
+  body.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
+  cancelled = false;
+  const mine = ++gen;
+
+  let reply = "";
+  try{
+    try{
+      reply = await stream(t => { reply = t; if(mine === gen) paint(body, t); });
+    } catch(err){
+      if(cancelled) throw err;
+      console.warn("[guide] streaming unavailable, sending as one request:", err.message);
+      reply = await whole();
+    }
+    flush();
+    if(cancelled) throw new Error("stopped");
+    if(!reply){
+      body.innerHTML = md("That came back empty. Rephrase the question and send it again.");
+    } else {
+      body.innerHTML = md(reply);
+      copyBar(body, reply);
+      history.push({ role:'assistant', content:reply });
+    }
+    stick();
+  } catch(err){
+    flush();
+    if(cancelled){
+      if(reply){
+        body.innerHTML = md(reply);
+        copyBar(body, reply);
+        history.push({ role:'assistant', content:reply });
+      } else {
+        body.closest('.m').remove();
+        history.pop();
+      }
+    } else {
+      failure(body, err);
+    }
+  } finally {
+    activeReader = null;
+    setBusy(false);
+  }
+}
+
+function grow(){ box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight, 128) + 'px'; }
+box.addEventListener('input', () => { grow(); if(!busy) sendBtn.disabled = !box.value.trim(); });
+box.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(box.value); } });
+sendBtn.onclick = () => busy ? stop() : ask(box.value);
+resetBtn.onclick = () => { stop(); history = []; log.innerHTML = ''; greet(); resetBtn.hidden = true; box.focus(); };
+
+
+/* ==========================================================
+   5. Page content — articles and service pages
+   Blocks: ['h2',text] ['p',text] ['ul',[items]] ['pull',text]
+   ========================================================== */
+const ARTICLES = [
+{
+  slug:"how-rates-work", cat:"Explainer", date:"12 July 2026", read:"7 min",
+  title:"What you actually pay for, line by line",
+  dek:"An energy bill is three numbers wearing a trench coat. Learn to read them and most bad plans rule themselves out before you get to the small print.",
+  body:[
+    ['p',"Suppliers advertise one number: the unit rate. It is the number on the billboard, the number in the comparison table, and the number salespeople lead with. It is also the number least likely to tell you what you will pay."],
+    ['p',"Three components decide a bill. Check them in this order."],
+    ['h2',"1. The unit rate, at your usage"],
+    ['p',"The unit rate is what you pay per unit of energy consumed — per kilowatt-hour of electricity, or per unit of gas. Simple enough, except that many plans quote a rate that only applies above a threshold. Use less than that and you quietly pay a higher rate than the one advertised."],
+    ['p',"Tiered or slab pricing works the same way in reverse: the first block of units is cheap, later blocks cost more, and crossing a threshold can raise the price of units you already used. This is why a small increase in consumption sometimes produces a startling increase in the bill."],
+    ['pull',"Compare rates at the amount you actually use, not at the amount that makes the plan look good."],
+    ['p',"Find your average monthly usage on any recent bill. Compare plans at that number. A plan that wins at 1,200 units a month can lose badly at 400."],
+    ['h2',"2. The standing charge"],
+    ['p',"A standing charge is a fixed daily or monthly fee for being connected. You pay it if you go on holiday for a month and use nothing at all. It covers metering, network maintenance and administration, and it varies more between suppliers than people expect."],
+    ['p',"The interaction with the unit rate is what matters. A very low unit rate paired with a high standing charge suits a heavy user, because the fee is spread over many units. The same plan punishes a small flat where the fee might be a third of the bill. Low usage generally means you should weight the standing charge heavily; high usage means the unit rate dominates."],
+    ['h2',"3. The exit fee and the end date"],
+    ['p',"A fixed plan holds your rate for a set term. What happens at the end of that term is the part people miss: you roll onto the supplier's default rate, which is almost always worse than anything they advertise to new customers. Suppliers rely on this. A large share of their margin comes from customers who fixed once, forgot, and drifted onto the default."],
+    ['p',"So two dates matter. The day your fix ends, which belongs in your calendar the day you sign. And the cost of leaving before it — the exit fee — which decides whether you can react if a much better plan appears."],
+    ['h2',"The rest of the bill"],
+    ['p',"Beyond the three components, expect taxes and levies set by government rather than the supplier, and possibly a meter rental or a payment-method surcharge. These are usually small and similar across suppliers, which is exactly why they are not worth much of your attention. Spend your effort on the three that vary."],
+    ['h2',"A five-minute check before you sign"],
+    ['ul',[
+      "Find your average monthly usage from a past bill.",
+      "Work out the unit rate that applies at that usage, not the headline rate.",
+      "Add twelve months of standing charge to the total.",
+      "Note the end date of any fixed term and put it in your calendar.",
+      "Check the exit fee, then decide if you can live with it."
+    ]],
+    ['p',"Do this and you will beat most people shopping on the advertised rate alone, because you are comparing what you will pay rather than what you were shown."]
+  ]
+},
+{
+  slug:"why-your-bill-jumped", cat:"Bills", date:"28 July 2026", read:"6 min",
+  title:"Your bill jumped and your habits didn't change",
+  dek:"Five ordinary explanations, in the order worth checking. Only one of them involves using more energy.",
+  body:[
+    ['p',"A bill that suddenly rises feels like an error, and occasionally it is. More often it is one of a handful of mechanical causes that have nothing to do with leaving lights on."],
+    ['h2',"Your fixed plan ended"],
+    ['p',"This is the most common cause and the most expensive. A fixed term expires, nobody sends a fanfare, and you roll onto the supplier's default rate. The jump can be substantial and it arrives without any change in behaviour. Check the plan name on the bill against the plan you signed up to. If it says something like standard or variable and you remember choosing a fix, you have found it."],
+    ['h2',"The reading was an estimate"],
+    ['p',"If nobody read your meter, the supplier estimated it. Estimates run low for a while and then correct all at once when a real reading lands, producing a single large bill that represents several months of underbilling. Look for the word estimated on recent bills. Submitting your own reading fixes the underlying problem and often triggers a correction."],
+    ['pull',"An estimated bill is a loan you did not ask for, repaid in a lump."],
+    ['h2',"You crossed a threshold"],
+    ['p',"On tiered pricing, a modest increase in consumption can push you into a higher band where units cost more — and in some structures, the higher rate applies to the whole month rather than just the excess. A slightly warmer month, a guest staying, or a new appliance can be enough to tip you over. The consumption rose a little; the bill rose a lot."],
+    ['h2',"The season did more than you think"],
+    ['p',"Cooling and heating dominate household energy in the months that need them. An air conditioner working against a hotter outside temperature runs longer to hold the same indoor temperature, so identical thermostat settings produce very different consumption in June and October. Compare against the same month last year rather than against last month."],
+    ['h2',"A rate or levy changed"],
+    ['p',"Regulated charges and taxes move periodically, and a variable plan can be adjusted with notice. The notice usually arrives by email and usually goes unread. Compare the unit rate printed on this bill against the previous one — if the rate moved, the mystery is solved and the question becomes whether to switch."],
+    ['h2',"What to do with the answer"],
+    ['ul',[
+      "Rolled off a fix: switching is usually the single biggest saving available to you.",
+      "Estimated reading: submit an actual reading and ask for the bill to be recalculated.",
+      "Crossed a threshold: find where the threshold sits and decide whether staying under it is realistic.",
+      "Seasonal: efficiency work on cooling or heating pays back faster than anything else.",
+      "Rate change: compare what else is available before the next bill arrives."
+    ]],
+    ['p',"If none of the five fits, ask the supplier for a breakdown in writing. A bill that cannot be explained by usage, rate, or reading deserves a formal query rather than a phone call you have no record of."]
+  ]
+},
+{
+  slug:"fixed-or-variable", cat:"Switching", date:"19 July 2026", read:"5 min",
+  title:"Fixed or variable, decided without guessing",
+  dek:"You are not predicting energy prices. You are deciding how much of a price rise you could absorb without it mattering.",
+  body:[
+    ['p',"The fixed-versus-variable question gets framed as a forecast: will prices go up or down? Almost nobody can answer that, including the people selling you the plan. Framed properly it is a question about your own tolerance, and that you can answer."],
+    ['h2',"What each one actually is"],
+    ['p',"A fixed plan holds your unit rate for a term, typically twelve or twenty-four months. It does not fix your bill — use more and you pay more — it fixes the price per unit. A variable plan lets the supplier move the rate with notice, following wholesale costs in both directions."],
+    ['h2',"Fixed is buying certainty, and certainty has a price"],
+    ['p',"Fixed rates usually sit slightly above the variable rate on the day you sign. That gap is the premium for insurance against increases. If prices stay flat, you paid a small amount for nothing. If they rise sharply, the premium looks like the best decision you made all year."],
+    ['pull',"Ask what a thirty per cent rise would do to your household, not what you think prices will do."],
+    ['h2',"When variable makes sense"],
+    ['ul',[
+      "Your bill is small enough that a large percentage rise is still a small amount of money.",
+      "You have the attention to watch rates and switch when something better appears.",
+      "You expect to move house, or your usage is about to change substantially.",
+      "Every fixed plan available carries an exit fee you find unacceptable."
+    ]],
+    ['h2',"When fixed makes sense"],
+    ['ul',[
+      "A rise of a quarter to a third would force you to cut something else.",
+      "You budget on fixed monthly amounts and dislike surprises.",
+      "You would not notice a rate change until the bill arrived anyway.",
+      "You are on a default rate right now — almost any fix beats it."
+    ]],
+    ['h2',"The length question"],
+    ['p',"Longer fixes cost slightly more and lock you in longer. Two years suits someone settled who values not thinking about it. Twelve months suits most people, because it is long enough to be worth the paperwork and short enough that a mistake is not expensive."],
+    ['h2',"The part everyone forgets"],
+    ['p',"Whatever you choose, the end date is the decision that matters most. A fix that lapses unnoticed becomes the default rate, which is the worst plan the supplier offers. Put the date in your calendar with a reminder a month before, and the choice between fixed and variable matters far less than it seemed."]
+  ]
+},
+{
+  slug:"reading-a-solar-quote", cat:"Solar", date:"05 July 2026", read:"8 min",
+  title:"How to read a solar quote without being taken",
+  dek:"Six lines decide whether a quote is fair. Everything else in the document is decoration.",
+  body:[
+    ['p',"Solar quotes are designed to be compared on one number — the total price — which makes two very different systems look like the same purchase. These are the lines to read instead."],
+    ['h2',"1. System size, and how they arrived at it"],
+    ['p',"Size is given in kilowatts of panel capacity. The right size follows from your consumption, not from your roof's maximum. A system that generates far more than you use is only worth it if you are paid well for exports, and export rates are usually well below what you pay to buy the same unit. Ask which of your bills they sized this from. If the answer is vague, the sizing is a guess."],
+    ['h2',"2. Panel make, model and quantity"],
+    ['p',"Not just a wattage. A specific manufacturer and model number you can look up. Quotes that say only high-efficiency panels are hiding something, usually the brand. Wattage times quantity should match the advertised system size — if it does not, ask why before anything else."],
+    ['h2',"3. Inverter type"],
+    ['p',"The inverter converts panel output into usable power, and it is the component most likely to fail first. A single string inverter is cheaper; the whole array's output suffers when one panel is shaded. Microinverters or optimisers cost more and handle shading and complicated roofs better. Neither is correct in the abstract — but if your roof has a chimney, a tree, or several orientations, and the quote uses a single string inverter, ask them to justify it."],
+    ['pull',"The inverter is the part that will need replacing. Its warranty is the one to read."],
+    ['h2',"4. Two separate warranties"],
+    ['p',"Panels typically carry a long performance warranty. Inverters carry a shorter one. Then there is the installer's own workmanship warranty covering the mounting, the wiring and the roof penetrations — which is the one that matters when water appears in your ceiling, and the one most often missing from the page. Ask for all three in writing, and check the installer has been trading long enough to honour theirs."],
+    ['h2',"5. What is excluded"],
+    ['p',"Look for scaffolding, roof repairs, electrical panel upgrades, meter replacement, and grid connection or approval fees. A cheap quote that excludes three of these is not a cheap quote. Ask directly: what could arrive as an extra charge after work begins?"],
+    ['h2',"6. The payback claim, and its assumptions"],
+    ['p',"Any payback figure rests on assumptions: how much the system generates, how much of that you use yourself rather than export, what you are paid for exports, and what happens to electricity prices. Ask to see the assumptions. Payback periods in the six-to-nine year range are common for a well-sized residential system, but a quote promising much faster usually assumes you use nearly everything you generate — which is only true if someone is home during the day."],
+    ['h2',"Signals worth walking away from"],
+    ['ul',[
+      "A price that expires today, or a discount for signing now.",
+      "No site visit before a firm quote is issued.",
+      "Refusal to name panel and inverter models.",
+      "A savings estimate with no stated assumptions.",
+      "Pressure to finance through a partner without showing the total cost of credit."
+    ]],
+    ['p',"Get three quotes. Not to find the cheapest, but because the differences between them tell you which questions matter for your roof."]
+  ]
+},
+{
+  slug:"battery-or-generator", cat:"Backup", date:"22 June 2026", read:"6 min",
+  title:"Battery or generator, for when the power goes",
+  dek:"They solve the same problem with opposite trade-offs. The right answer depends on how long and how often your outages last.",
+  body:[
+    ['p',"Both keep the lights on. One is quiet, instant and expensive per unit of energy delivered; the other is cheap to buy, loud, and needs fuel and attention. Which fits depends almost entirely on the shape of your outages."],
+    ['h2',"Start with the load, not the product"],
+    ['p',"Add up what genuinely must keep running. Lights, a router, phone charging and a few fans is a light load that almost anything can cover. Add a refrigerator and you have a motor that draws a surge each time it starts. Add air conditioning, a water pump, or an electric cooker and you are in a different category entirely — these are the loads that decide the size and the price."],
+    ['pull',"Most people size backup for the house they imagine and pay for capacity they never use."],
+    ['h2',"Where a battery wins"],
+    ['ul',[
+      "Outages are short and frequent — it switches over instantly with no start-up.",
+      "You already have solar, so it recharges itself and earns its keep daily by storing cheap or self-generated power.",
+      "Noise, fumes and fuel storage are unacceptable where you live.",
+      "Nobody is home to start a generator when the power cuts."
+    ]],
+    ['h2',"Where a generator wins"],
+    ['ul',[
+      "Outages last many hours or days — you refuel and keep going, where a battery simply empties.",
+      "You need to run heavy loads and cannot justify the battery capacity to match.",
+      "Upfront cost is the binding constraint.",
+      "The outage risk is seasonal rather than constant."
+    ]],
+    ['h2',"The cost comparison people get wrong"],
+    ['p',"Comparing purchase prices is misleading. A generator is cheap to buy and expensive per hour to run, because fuel costs money every hour and the machine needs servicing. A battery is expensive to buy and nearly free per hour, but its total energy is capped until it recharges. Estimate how many hours a year you actually lose power, and the comparison usually resolves itself."],
+    ['h2',"The honest position on batteries"],
+    ['p',"A battery bought purely to save money rarely pays for itself on price arbitrage alone at current costs. It pays for itself in resilience — in not losing a fridge of food, in working through an outage, in not hearing a generator. That is a real benefit, but it is worth being clear that you are buying reliability rather than a return."],
+    ['h2',"Before you buy either"],
+    ['ul',[
+      "Write down the actual list of things that must run, with their wattage.",
+      "Estimate your typical outage length from experience, not worst case.",
+      "For a generator, confirm where it will sit, how fuel is stored, and who starts it.",
+      "For a battery, ask how much usable capacity remains after the reserve the manufacturer holds back.",
+      "Check what permits or electrical work either one requires where you live."
+    ]]
+  ]
+}
+];
+
+const SERVICE_PAGES = {
+  electricity:{
+    cat:"Electricity", title:"Electricity plans, compared on what you'll pay",
+    dek:"Fixed, variable and time-of-use rates from every supplier serving your address — with the standing charge and exit fee shown before you click through.",
+    facts:[["Typical term","12 or 24 months"],["Switch time","Usually 2–3 weeks"],["Supply interruption","None"]],
+    body:[
+      ['h2',"What changes when you switch"],
+      ['p',"Nothing physical. The wires, the meter and the network company stay exactly as they are, and there is no interruption to supply. What changes is who bills you and at what rate. The switch is an administrative transfer between suppliers, which is why it can be done without anyone visiting your home."],
+      ['h2',"The three plan types"],
+      ['ul',[
+        "Fixed — your unit rate is held for the term. Protects against rises, and usually carries an exit fee.",
+        "Variable — the rate can move with notice, in either direction. No commitment, no protection.",
+        "Time-of-use — cheaper at some hours, dearer at others. Only worth it if you can genuinely shift heavy loads."
+      ]],
+      ['h2',"Before you commit"],
+      ['p',"Compare rates at your own usage rather than the headline figure, add a year of standing charges to each option, and note the end date of any fixed term the day you sign. Most of the money in this decision sits in those three checks."],
+      ['h2',"If you're on a default rate"],
+      ['p',"The default or standard rate is where customers land when a fixed plan ends and nobody acts. It is almost always the most expensive thing a supplier offers. If your bill names a standard or variable plan and you do not remember choosing it, switching is likely the single largest saving available to you this year."]
+    ]
+  },
+  gas:{
+    cat:"Natural gas", title:"Gas plans, and whether bundling is worth it",
+    dek:"Standalone gas supply compared against dual-fuel deals, so you can see whether the bundle discount survives contact with the unit rate.",
+    facts:[["Typical term","12 months"],["Switch time","Usually 2–3 weeks"],["Safety checks","Unaffected by switching"]],
+    body:[
+      ['h2',"Bundling is a discount, not a rule"],
+      ['p',"Suppliers offer a lower rate for taking gas and electricity together, and sometimes that genuinely wins. Often it does not: a bundle can pair a competitive gas rate with a mediocre electricity rate, and the discount is smaller than the gap between the electricity rate and the best available one. Price the two separately, then price the bundle, then compare the totals. That is the only way to know."],
+      ['h2',"Gas usage is seasonal in a way electricity isn't"],
+      ['p',"If gas is your heating or hot water, consumption is concentrated in a few months. That makes the standing charge proportionally heavier in the months you barely use any, and it makes annual figures more useful than monthly ones when comparing plans."],
+      ['h2',"What switching does not change"],
+      ['p',"Safety obligations, the physical connection, and any inspection regime stay with the network operator and are unaffected by which company bills you. A supplier switch never requires work on your pipework."],
+      ['h2',"Worth checking on any gas plan"],
+      ['ul',[
+        "The unit rate at your winter usage, not your annual average.",
+        "The standing charge, which you pay through the summer regardless.",
+        "Whether a bundle discount is applied to gas, electricity, or both.",
+        "Whether the discount survives past the first year."
+      ]]
+    ]
+  },
+  solar:{
+    cat:"Solar & storage", title:"Solar and storage, priced honestly",
+    dek:"What a rooftop system costs, what it realistically saves, and the conditions under which adding a battery makes sense.",
+    facts:[["Typical payback","6–9 years"],["Roof area","Roughly 5–7 m² per kW"],["Approval","Usually required to export"]],
+    body:[
+      ['h2',"What decides whether solar works for you"],
+      ['ul',[
+        "Usable roof area, and how much of it is shaded during the middle of the day.",
+        "Which direction the roof faces, and how steeply it slopes.",
+        "How much of your consumption happens while the sun is up.",
+        "What your supplier pays for units you export back."
+      ]],
+      ['p',"The third point decides more than people expect. Every unit you use as you generate it saves you the full retail price. Every unit you export earns the export rate, which is usually far lower. A household that is empty from morning to evening gets much less from the same system than one that is occupied."],
+      ['h2',"Sizing, briefly"],
+      ['p',"Sizing follows from your consumption. A system substantially larger than your usage only pays if exports are generously rewarded, and they rarely are. Bring twelve months of bills to any conversation with an installer, and be sceptical of a quote produced without them."],
+      ['h2',"Where batteries fit"],
+      ['p',"A battery stores daytime generation for evening use, and keeps essentials running during an outage. On price alone it is a hard case to make at current costs. On resilience it is often worth it, particularly where outages are frequent. Be clear which of the two you are buying before you spend."],
+      ['h2',"Export arrangements"],
+      ['p',"Sending power back to the grid generally requires approval and a meter capable of measuring flow in both directions. The credit you receive, and whether it is paid in cash or offset against your bill, varies by supplier and region. Confirm the current terms with the supplier before you assume any figure in a sales projection."]
+    ]
+  }
+};
+
+
+/* ==========================================================
+   6. Provider pages, document pages, extra posts
+   ========================================================== */
+const PROVIDERS = [
+  { slug:"northwind-power", name:"Northwind Power", tag:"Fixed-rate specialist",
+    blurb:"A mid-sized supplier that competes on straightforward fixed plans with no exit fees.",
+    facts:[["Plans listed","2"],["Exit fees","None on fixed plans"],["Billing","Monthly, paperless"]],
+    body:[
+      ['h2',"What they're good at"],
+      ['p',"Simple fixed terms with the exit fee removed, which is unusual and worth something. If you value being able to leave without penalty, that flexibility is often worth a slightly higher unit rate than the cheapest plan on the market."],
+      ['h2',"What to watch"],
+      ['p',"The rate is rarely the lowest available on the day you look. Compare it against variable plans at your own usage before assuming the fix is worth the premium."]
+    ]},
+  { slug:"cardinal-energy", name:"Cardinal Energy", tag:"Lowest headline rates",
+    blurb:"Usually at or near the bottom of the rate table, with the trade-offs that implies.",
+    facts:[["Plans listed","3"],["Exit fees","On some plans"],["Bundling","Gas and electricity"]],
+    body:[
+      ['h2',"What they're good at"],
+      ['p',"Price. Their variable plan is frequently the cheapest listed, and their dual-fuel discount is real if you take both services."],
+      ['h2',"What to watch"],
+      ['p',"A variable rate can move with notice, so the price that made them attractive is not guaranteed to last. If you switch to them for the rate, set a reminder to check it in three months."]
+    ]},
+  { slug:"meridian-utility", name:"Meridian Utility", tag:"Renewable supply",
+    blurb:"Sells fully renewable electricity and offset gas, at a premium over conventional supply.",
+    facts:[["Plans listed","2"],["Renewable share","100%"],["Typical term","24 months"]],
+    body:[
+      ['h2',"What they're good at"],
+      ['p',"If the renewable share is the reason you are switching, they make it easy to verify rather than leaving it as a marketing claim. Ask them for the documentation behind it — a supplier serious about this will send it without fuss."],
+      ['h2',"What to watch"],
+      ['p',"Longer terms and exit fees on both plans. Renewable supply carries a premium, so be clear you are choosing to pay it rather than expecting it to be the cheapest option."]
+    ]},
+  { slug:"harbour-light", name:"Harbour Light", tag:"Time-of-use and export",
+    blurb:"Built around shifting usage to cheaper hours, and paying for power you export.",
+    facts:[["Plans listed","2"],["Peak window","Typically 5pm–9pm"],["Export credit","Offered"]],
+    body:[
+      ['h2',"What they're good at"],
+      ['p',"Households that can genuinely move heavy loads — laundry, dishwashing, vehicle charging, water heating — into the cheap window can do well here. So can solar owners, because the export credit is one of the reasons to choose them."],
+      ['h2',"What to watch"],
+      ['p',"The peak rate is higher than a flat tariff. If your life is not flexible enough to avoid the peak window, a time-of-use plan costs more than the plan it replaced. Be honest about this before switching."]
+    ]},
+  { slug:"stonebridge", name:"Stonebridge", tag:"Default rates",
+    blurb:"Where customers end up when a fixed plan lapses and nobody acts.",
+    facts:[["Plans listed","1"],["Exit fees","None"],["Typical position","Most expensive listed"]],
+    body:[
+      ['h2',"Why this is listed at all"],
+      ['p',"Because a great many households are on a plan like this without having chosen it. It is the rate you roll onto when a fix ends. It is included here so you can see what you are being compared against."],
+      ['h2',"What to do if this is you"],
+      ['p',"Check the plan name printed on your bill. If it says standard or default, almost every other plan on this page will cost you less, and there is no exit fee stopping you from moving."]
+    ]}
+];
+
+const DOCS = {
+  business:{ cat:"Small business", title:"Energy supply for a shop or small office",
+    dek:"Business supply follows different rules from home supply, and the differences are the expensive part.",
+    body:[
+      ['h2',"You usually cannot leave early"],
+      ['p',"Business energy contracts are typically fixed for the full term with no cooling-off period and no cheap exit. A domestic customer who signs a bad deal can often move; a business signs and stays. That makes the comparison you do before signing far more consequential."],
+      ['h2',"Rates are quoted, not published"],
+      ['p',"Many suppliers price business supply individually based on your consumption, location and credit standing, rather than publishing a rate card. Expect to request quotes and to receive different numbers than a neighbouring business with different usage."],
+      ['h2',"Rollover is the trap"],
+      ['p',"If a business contract ends and you take no action, some suppliers roll you onto a new term automatically at a much higher rate. Note your contract end date and the notice window for leaving — often you must give notice within a specific period, not simply before the end."],
+      ['h2',"What to have ready before you ask for quotes"],
+      ['ul',[
+        "Twelve months of consumption from past bills.",
+        "Your meter number and current supplier.",
+        "Contract end date and notice period.",
+        "Whether your usage pattern is likely to change."
+      ]],
+      ['h2',"Where a broker fits"],
+      ['p',"Brokers can access rates you cannot, and are paid a commission built into the unit rate you are quoted. That is not automatically bad, but ask what the commission is. A broker unwilling to tell you is answering the question anyway."]
+    ]},
+  efficiency:{ cat:"Efficiency", title:"Cutting a bill without buying anything",
+    dek:"The cheapest unit of energy is the one you never use. These are the changes that cost nothing or nearly nothing.",
+    body:[
+      ['h2',"Start with cooling and heating"],
+      ['p',"In most homes these dominate everything else combined. A few degrees on a thermostat setting changes consumption more than every light in the house. Servicing an air conditioner and cleaning its filters restores efficiency that degrades quietly over years, and sealing the room being cooled stops you paying to cool a corridor."],
+      ['h2',"Then water heating"],
+      ['p',"Usually second. Lowering the storage temperature slightly, insulating the tank and the first run of pipe, and fixing a dripping hot tap all cut consumption without changing how you live."],
+      ['h2',"Then standby and lighting"],
+      ['p',"Individually small, collectively real. Devices that sit warm while doing nothing — set-top boxes, old desktops, some televisions — draw power around the clock. Remaining incandescent or halogen bulbs are worth replacing with LEDs on cost alone, and they pay back in months rather than years."],
+      ['h2',"Shift, if your tariff rewards it"],
+      ['p',"On a time-of-use plan, moving laundry, dishwashing and vehicle charging outside the peak window costs nothing and can be worth a noticeable amount. On a flat tariff it changes nothing at all — check which you are on before rearranging your evenings."],
+      ['h2',"Measure before you spend"],
+      ['p',"Before buying an efficiency gadget, find out what actually uses the energy in your home. A cheap plug-in meter on the suspect appliances for a week will tell you more than any general advice, including this page."]
+    ]},
+  faq:{ cat:"FAQ", title:"Questions people ask before trusting a comparison site",
+    dek:"How this works, what we earn, and what we won't do.",
+    body:[
+      ['h2',"Is the comparison genuinely independent?"],
+      ['p',"Plans are ordered by rate, term, or renewable share — whichever you choose — and never by what a supplier pays us. Suppliers who pay us nothing appear in the same list on the same terms."],
+      ['h2',"How do you make money?"],
+      ['p',"Commission when a customer switches through our links. It does not change the price you are offered and it does not change the ordering. If we ever accept payment for placement, it will be labelled as an advertisement on the item itself."],
+      ['h2',"Do you need my personal details?"],
+      ['p',"No. A postcode is enough to show what is available. The guide is instructed to refuse personal details if offered."],
+      ['h2',"Are the rates guaranteed?"],
+      ['p',"No. Rates move often and the supplier's own terms always take precedence. Confirm any figure with the supplier before you sign."],
+      ['h2',"How current is the data?"],
+      ['p',"Rates are refreshed on a schedule, and each result carries the date it was gathered. If something looks wrong, tell us — a correction from a reader is the fastest way we find out."],
+      ['h2',"What can the guide not help with?"],
+      ['p',"It will not diagnose a wiring fault, settle a billing dispute, or issue a quote. Those need a licensed electrician, your supplier's complaints process, and the supplier respectively."],
+      ['h2',"Will anyone call me?"],
+      ['p',"Only if you call us. We do not pass details to suppliers, and there is no callback request anywhere on this site."]
+    ]},
+  editorial:{ cat:"Editorial policy", title:"How plans are ranked and how we're paid",
+    dek:"The rules we hold ourselves to, written down so you can hold us to them.",
+    body:[
+      ['h2',"Ordering"],
+      ['p',"Results are sorted by the measure the visitor selects: lowest rate, shortest term, or highest renewable share. Commission plays no part in the sort. No supplier can buy a position."],
+      ['h2',"Inclusion"],
+      ['p',"We aim to list every supplier serving an address, including those we earn nothing from. Where a supplier withholds its rates, we say so rather than omitting them silently."],
+      ['h2',"Payment"],
+      ['p',"Some suppliers pay a commission when a customer switches through our links. Outbound links that earn us money are marked as sponsored in the page code. The commission never affects the price you pay."],
+      ['h2',"Written content"],
+      ['p',"No article on this site is paid for, and no supplier reviews our writing before publication. If that ever changes for a specific piece, it will carry a label at the top."],
+      ['h2',"Corrections"],
+      ['p',"When we get something wrong we fix it and note the change on the page. Send corrections to the contact address and we will respond."],
+      ['h2',"Advertising"],
+      ['p',"Advertisements are supplied by third-party networks and are labelled as advertisements. They sit apart from editorial content and from the comparison results, and they are never placed where an accidental click is likely. We do not choose which advertisers appear, and an advertisement is never an endorsement."],
+      ['p',"No advertiser reviews or approves our writing, and no ad placement affects how plans are ranked."],
+      ['h2',"What we will not do"],
+      ['ul',[
+        "Sell, rent or share your contact details.",
+        "Rank a plan higher because a supplier paid for it.",
+        "Publish a saving without being able to show the working.",
+        "Present an advertisement as editorial."
+      ]]
+    ]},
+  accessibility:{ cat:"Accessibility", title:"Accessibility statement",
+    dek:"What we've done, what we know is imperfect, and how to tell us it isn't working.",
+    body:[
+      ['h2',"What this site does"],
+      ['p',"Every control is reachable and operable by keyboard, with a visible focus outline. The chat panel announces new messages to screen readers. Colour contrast is checked against WCAG AA for body text and controls. Animation is disabled automatically when your system requests reduced motion, and the layout works down to small phone screens."],
+      ['h2',"Known gaps"],
+      ['p',"The comparison table is dense, and on very narrow screens it reflows into stacked blocks that are longer to read through. We are treating that as a genuine limitation rather than a solved problem."],
+      ['h2',"If something doesn't work"],
+      ['p',"Tell us what you were trying to do and what got in the way, including the device and assistive technology if you know it. Accessibility problems are treated as faults, not as feature requests, and we will tell you what we intend to do about it."]
+    ]},
+  cookies:{ cat:"Cookies", title:"Cookies and tracking",
+    dek:"What gets stored on your device and what it's for.",
+    body:[
+      ['h2',"What we use"],
+      ['ul',[
+        "Analytics cookies, to count visits and see which pages are useful.",
+        "Attribution cookies, to record that a click came from us so a commission can be paid.",
+        "Nothing that identifies you personally, and nothing sold to advertisers."
+      ]],
+      ['h2',"Turning them off"],
+      ['p',"Block cookies in your browser settings and the comparison, the guide and every page still work. The only consequence is that a switch you make may not be attributed to us."],
+      ['h2',"Advertising cookies"],
+      ['p',"Third-party vendors, including Google, use cookies to serve advertisements based on your prior visits to this and other sites. You can opt out of personalised advertising in Google's Ads Settings, and out of many other vendors through the Network Advertising Initiative and Digital Advertising Alliance opt-out pages."],
+      ['h2',"Your choice"],
+      ['p',"On your first visit you are asked whether to accept cookies. Decline and no advertising or analytics cookie is set. Your choice is remembered, and you can change it by clearing site data in your browser."],
+      ['h2',"Third parties"],
+      ['p',"Analytics is provided by a third party, advertising by third-party networks, and the guide's answers are generated by an AI provider — all of which process requests on our behalf. See the privacy policy for what is shared and why."]
+    ]}
+};
+
+ARTICLES.push(
+{
+  slug:"what-happens-on-switch-day", cat:"Switching", date:"30 June 2026", read:"5 min",
+  title:"What actually happens on the day you switch",
+  dek:"Nothing physical, nobody visits, and the power does not go off. Here is the sequence, so you can tell when something has gone wrong.",
+  body:[
+    ['p',"Switching supplier sounds like it should involve equipment. It does not. The wires, the meter and the network company are unchanged. What moves is the billing relationship, which is why the whole thing happens on paper."],
+    ['h2',"The sequence"],
+    ['ul',[
+      "You agree a plan with the new supplier. They notify the old one; you do not have to.",
+      "A cooling-off window opens in most domestic markets, during which you can cancel without penalty.",
+      "A switch date is set, typically two to three weeks out.",
+      "You submit a meter reading on or near that date. This is the one thing you must do.",
+      "The old supplier issues a final bill against that reading. The new supplier starts billing from it."
+    ]],
+    ['pull',"The meter reading is the whole ball game. Everything that goes wrong later traces back to a missing one."],
+    ['h2',"Why the reading matters so much"],
+    ['p',"It is the line between what you owe the old supplier and what you owe the new one. Without it, both estimate — and their estimates will not agree. That is the source of nearly every switching dispute. Take a photograph of the meter with the date visible and keep it until the final bill is settled."],
+    ['h2',"What should not happen"],
+    ['ul',[
+      "The power going off. A supply switch never interrupts supply.",
+      "Anyone needing access to your home.",
+      "A new deposit, unless your credit standing requires one and you were told upfront.",
+      "The old supplier refusing to release you, unless you owe them money or are inside a fixed term with an exit fee."
+    ]],
+    ['h2',"If it stalls"],
+    ['p',"Switches occasionally fail — a mismatched address, a disputed balance, a meter recorded incorrectly in the industry database. The new supplier owns the process and should be your first call. If it drags beyond a few weeks with no explanation, escalate through their formal complaints process, in writing, so there is a record."],
+    ['h2',"After it completes"],
+    ['p',"Check that the final bill from the old supplier used your reading rather than an estimate, that any credit balance is refunded rather than quietly held, and that the new supplier's first bill starts from the same figure. Five minutes here saves a long argument later."]
+  ]
+},
+{
+  slug:"free-ways-to-cut-a-bill", cat:"Efficiency", date:"14 June 2026", read:"6 min",
+  title:"Cutting a bill without buying anything",
+  dek:"Before any hardware, there is a list of changes that cost nothing. Most households have not worked through it.",
+  body:[
+    ['p',"Efficiency advice usually arrives as a shopping list. Buy this appliance, install that device. But the largest savings in most homes come from things already installed, used slightly differently."],
+    ['h2',"Find out where it actually goes"],
+    ['p',"Guessing is the main reason people spend money in the wrong place. Cooling and heating typically dominate, water heating usually comes second, and everything else competes for what remains. If you can borrow or buy a plug-in meter, a week of readings on the appliances you suspect will settle the question for your home specifically."],
+    ['h2',"Cooling and heating"],
+    ['ul',[
+      "Adjust the thermostat setting by a couple of degrees rather than switching the system off and on.",
+      "Clean or replace filters — a clogged filter makes the unit run longer for the same result.",
+      "Service the outdoor unit; efficiency degrades quietly over years.",
+      "Close doors to rooms you are not conditioning, and block gaps where cooled air escapes.",
+      "Shade windows that take direct sun during the hottest hours."
+    ]],
+    ['h2',"Water heating"],
+    ['p',"Lower the storage temperature modestly, insulate the tank and the first stretch of pipe leaving it, and repair a dripping hot tap promptly. None of these change how the hot water feels in use."],
+    ['h2',"The quiet constant loads"],
+    ['p',"Anything warm to the touch while doing nothing is drawing power around the clock. Set-top boxes and older desktop machines are the usual offenders. Grouping them on a switched power strip turns a permanent draw into an occasional one."],
+    ['h2',"Shift, but only if your tariff rewards it"],
+    ['p',"On a time-of-use plan, moving laundry and dishwashing out of the peak window is free money. On a flat rate it achieves nothing. Check which you are on first — this is the single most common piece of advice given to people it cannot help."],
+    ['h2',"The one that beats all of them"],
+    ['p',"Check whether your fixed plan has expired. A household that has drifted onto a default rate can often save more by switching in ten minutes than by a year of diligent efficiency work. Do that first, then come back to this list."]
+  ]
+}
+);
+
+/* ==========================================================
+   4. Navigation — pages, anchors, active state
+   ========================================================== */
+const PAGES = ['about','contact','privacy','terms'];
+const homeEl = document.getElementById('home');
+const dynEl = document.getElementById('dyn');
+const dynPage = document.getElementById('page-dynamic');
+const navLinks = Array.prototype.slice.call(document.querySelectorAll('.bar nav a'));
+let currentRoute = location.hash || '#home';
+
+/* Navigate internally. Some hosts render this page in a frame where a plain
+   anchor click moves the outer window instead of this document, so every
+   internal link is handled here rather than by the browser. */
+function navigate(href){
+  currentRoute = href || '#home';
+  try { history.pushState(null, '', href); } catch(e) { /* frame may block it */ }
+  route(currentRoute);
+}
+
+document.addEventListener('click', function(e){
+  const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if(!a) return;
+  if(a.target === '_blank') return;
+  e.preventDefault();
+  navigate(a.getAttribute('href'));
+});
+window.addEventListener('popstate', () => route(location.hash || '#home'));
+
+function markNav(href){
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === href));
+}
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+function blocks(into, list){
+  list.forEach(b => {
+    if(b[0] === 'ul'){
+      const ul = document.createElement('ul');
+      b[1].forEach(i => ul.appendChild(el('li', null, i)));
+      into.appendChild(ul);
+    } else if(b[0] === 'pull'){
+      into.appendChild(el('p','pull',b[1]));
+    } else {
+      into.appendChild(el(b[0], null, b[1]));
+    }
+  });
+}
+/* An ad slot. Paste your AdSense unit inside the .box element.
+   Policy notes kept deliberately visible:
+   - every slot is labelled "Advertisement"
+   - no slot sits directly beside a button or link, to avoid accidental clicks
+   - no more than two slots per article, none on thin or empty pages          */
+function adSlot(){
+  const s = el('div','adslot');
+  s.appendChild(el('span','lbl','Advertisement'));
+  const box = el('div','box','Ad slot — paste your AdSense unit here');
+  s.appendChild(box);
+  return s;
+}
+function backLink(href, label){
+  const a = el('a','back',label);
+  a.href = href;
+  return a;
+}
+function findArticle(slug){
+  for(let i = 0; i < ARTICLES.length; i++) if(ARTICLES[i].slug === slug) return ARTICLES[i];
+  return null;
+}
+function findProvider(slug){
+  for(let i = 0; i < PROVIDERS.length; i++) if(PROVIDERS[i].slug === slug) return PROVIDERS[i];
+  return null;
+}
+function factStrip(pairs){
+  const dl = el('dl','keyfacts');
+  pairs.forEach(f => {
+    const box = document.createElement('div');
+    box.appendChild(el('dt',null,f[0]));
+    box.appendChild(el('dd',null,f[1]));
+    dl.appendChild(box);
+  });
+  return dl;
+}
+
+/* --- generic document page --- */
+function renderDoc(d, title){
+  dynEl.innerHTML = '';
+  const wrap = el('div','art');
+  wrap.appendChild(backLink('#home','← Back to comparison'));
+  wrap.appendChild(el('p','eyebrow',d.cat));
+  wrap.appendChild(el('h1',null,d.title));
+  wrap.appendChild(el('p','dek',d.dek));
+  wrap.appendChild(el('div','rule'));
+  if(d.facts) wrap.appendChild(factStrip(d.facts));
+  blocks(wrap, d.body);
+  wrap.appendChild(adSlot());
+  dynEl.appendChild(wrap);
+  document.title = (title || d.cat) + ' — Energy In My Area';
+}
+
+/* --- provider index --- */
+function renderProviders(){
+  dynEl.innerHTML = '';
+  dynEl.appendChild(backLink('#home','← Back to comparison'));
+  dynEl.appendChild(el('p','eyebrow','Suppliers'));
+  const h = el('h1',null,'Who supplies energy in your area.');
+  h.style.maxWidth = '18ch';
+  dynEl.appendChild(h);
+  dynEl.appendChild(el('p','sub','Every supplier we list, including the ones that pay us nothing. Each profile covers what they are good at and what to watch for.'));
+  const list = el('div','postlist');
+  PROVIDERS.forEach(pr => {
+    const card = el('button','post');
+    card.type = 'button';
+    card.appendChild(el('span','cat',pr.tag));
+    card.appendChild(el('h3',null,pr.name));
+    card.appendChild(el('p',null,pr.blurb));
+    card.appendChild(el('span','meta','View profile →'));
+    card.onclick = () => { location.hash = '#/provider/' + pr.slug; };
+    list.appendChild(card);
+  });
+  dynEl.appendChild(list);
+  document.title = 'Suppliers — Energy In My Area';
+}
+
+/* --- single provider --- */
+function renderProvider(pr){
+  dynEl.innerHTML = '';
+  const wrap = el('div','art');
+  wrap.appendChild(backLink('#/providers','← All suppliers'));
+  wrap.appendChild(el('p','eyebrow',pr.tag));
+  wrap.appendChild(el('h1',null,pr.name));
+  wrap.appendChild(el('p','dek',pr.blurb));
+  wrap.appendChild(el('div','rule'));
+  wrap.appendChild(factStrip(pr.facts));
+
+  const mine = [];
+  Object.keys(PLANS).forEach(svc => {
+    PLANS[svc].forEach(pl => { if(pl.supplier === pr.name) mine.push({ svc:svc, plan:pl }); });
+  });
+  if(mine.length){
+    wrap.appendChild(el('h2',null,'Plans we list'));
+    const ul = document.createElement('ul');
+    mine.forEach(m => {
+      const bits = m.plan.plan + ' — ' + (m.plan.rate ? m.plan.rate + '¢ per unit' : 'quoted individually')
+        + ', ' + (m.plan.term ? m.plan.term + ' month term' : 'no fixed term')
+        + ', exit fee ' + (m.plan.exit === 'None' ? 'none' : m.plan.exit) + '.';
+      ul.appendChild(el('li',null,bits));
+    });
+    wrap.appendChild(ul);
+  }
+  blocks(wrap, pr.body);
+
+  const end = el('div','end');
+  end.appendChild(el('h3',null,'Compare them against everyone else'));
+  end.appendChild(el('p',null,'A profile only tells you half of it. Put your postcode in and see how these plans sit against the rest of the market.'));
+  const go = el('button',null,'Compare plans');
+  go.type = 'button';
+  go.onclick = () => {
+    location.hash = '#home';
+    setTimeout(() => { if(current.zip){ lookup(); } else { zipEl.focus(); zipEl.scrollIntoView({behavior:'smooth',block:'center'}); } }, 120);
+  };
+  end.appendChild(go);
+  wrap.appendChild(end);
+  dynEl.appendChild(wrap);
+  document.title = pr.name + ' — Energy In My Area';
+}
+
+/* --- sitemap: generated, so it can never fall out of date --- */
+function renderSitemap(){
+  dynEl.innerHTML = '';
+  dynEl.appendChild(backLink('#home','← Back to comparison'));
+  dynEl.appendChild(el('p','eyebrow','Sitemap'));
+  const h = el('h1',null,'Every page on this site.');
+  h.style.maxWidth = '18ch';
+  dynEl.appendChild(h);
+  dynEl.appendChild(el('p','sub','Generated from the site itself, so it stays accurate.'));
+
+  const groups = [
+    ['Compare', [['#home','Home and plan search'],['#/electricity','Electricity'],['#/gas','Natural gas'],['#/solar','Solar & storage'],['#/business','Small business supply']]],
+    ['Suppliers', [['#/providers','All suppliers']].concat(PROVIDERS.map(p => ['#/provider/' + p.slug, p.name]))],
+    ['Learn', [['#/rates','How rates work'],['#/efficiency','Cutting a bill for free'],['#/blog','Blog index']].concat(ARTICLES.filter(a => a.slug !== 'how-rates-work').map(a => ['#/blog/' + a.slug, a.title]))],
+    ['Company', [['#/about','About'],['#/contact','Contact'],['#/faq','FAQ'],['#/editorial','Editorial policy'],['#/accessibility','Accessibility'],['#/privacy','Privacy policy'],['#/cookies','Cookies'],['#/terms','Terms of service']]]
+  ];
+  const grid = el('div','fgrid');
+  grid.style.marginTop = '34px';
+  groups.forEach(g => {
+    const col = document.createElement('div');
+    col.appendChild(el('h4',null,g[0]));
+    const ul = document.createElement('ul');
+    g[1].forEach(item => {
+      const li = document.createElement('li');
+      const a = el('a',null,item[1]);
+      a.href = item[0];
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    col.appendChild(ul);
+    grid.appendChild(col);
+  });
+  dynEl.appendChild(grid);
+  document.title = 'Sitemap — Energy In My Area';
+}
+
+/* --- blog index --- */
+function renderBlog(){
+  dynEl.innerHTML = '';
+  dynEl.appendChild(backLink('#home','← Back to comparison'));
+  dynEl.appendChild(el('p','eyebrow','Blog'));
+  const h = el('h1', null, 'Notes on paying less for energy.');
+  h.style.maxWidth = '18ch';
+  dynEl.appendChild(h);
+  dynEl.appendChild(el('p','sub','Practical write-ups on the decisions that cost households the most money. No sponsored posts — if a supplier paid for a mention, we would say so.'));
+  const list = el('div','postlist');
+  ARTICLES.forEach(a => {
+    const card = el('button','post');
+    card.type = 'button';
+    card.appendChild(el('span','cat',a.cat));
+    card.appendChild(el('h3',null,a.title));
+    card.appendChild(el('p',null,a.dek));
+    card.appendChild(el('span','meta',a.date + ' · ' + a.read));
+    card.onclick = () => navigate('#/blog/' + a.slug);
+    list.appendChild(card);
+  });
+  dynEl.appendChild(list);
+  dynEl.appendChild(adSlot());
+  document.title = 'Blog — Energy In My Area';
+}
+
+/* --- single article --- */
+function renderArticle(a){
+  dynEl.innerHTML = '';
+  const wrap = el('div','art');
+  wrap.appendChild(backLink('#/blog','← All posts'));
+  const kick = el('div','kicker');
+  kick.appendChild(el('span',null,a.cat));
+  kick.appendChild(el('span',null,a.date));
+  kick.appendChild(el('span',null,a.read));
+  wrap.appendChild(kick);
+  wrap.appendChild(el('h1',null,a.title));
+  wrap.appendChild(el('p','dek',a.dek));
+  wrap.appendChild(el('div','rule'));
+
+  /* Split the body so an ad falls at a natural break rather than mid-thought. */
+  const cut = Math.min(4, a.body.length);
+  blocks(wrap, a.body.slice(0, cut));
+  if(a.body.length > cut + 2) wrap.appendChild(adSlot());
+  blocks(wrap, a.body.slice(cut));
+  wrap.appendChild(adSlot());
+
+  const end = el('div','end');
+  end.appendChild(el('h3',null,'Still not sure how it applies to you?'));
+  end.appendChild(el('p',null,'The guide will work through it with your own numbers. It takes no personal details and gives no sales pitch.'));
+  const go = el('button',null,'Ask the guide');
+  go.type = 'button';
+  go.onclick = () => {
+    navigate('#guide');
+    setTimeout(() => ask('I just read your article "' + a.title + '". How does it apply to my situation?'), 600);
+  };
+  end.appendChild(go);
+  wrap.appendChild(end);
+
+  const more = el('div','more-posts');
+  more.appendChild(el('h4',null,'Read next'));
+  ARTICLES.filter(x => x.slug !== a.slug).slice(0,3).forEach(x => {
+    const link = el('a',null,x.title);
+    link.href = '#/blog/' + x.slug;
+    more.appendChild(link);
+  });
+  wrap.appendChild(more);
+  dynEl.appendChild(wrap);
+  document.title = a.title + ' — Energy In My Area';
+}
+
+/* --- service page --- */
+function renderService(key){
+  const d = SERVICE_PAGES[key];
+  dynEl.innerHTML = '';
+  const wrap = el('div','art');
+  wrap.appendChild(backLink('#home','← Back to comparison'));
+  wrap.appendChild(el('p','eyebrow',d.cat));
+  wrap.appendChild(el('h1',null,d.title));
+  wrap.appendChild(el('p','dek',d.dek));
+
+  const cta = el('div','svc-cta');
+  cta.appendChild(el('p',null,'See what’s available at your address.'));
+  const btn = el('button',null,'Compare ' + d.cat.toLowerCase() + ' plans');
+  btn.type = 'button';
+  btn.onclick = () => {
+    svcEl.value = key;
+    navigate('#home');
+    setTimeout(() => { if(current.zip){ lookup(); } else { zipEl.focus(); zipEl.scrollIntoView({behavior:'smooth',block:'center'}); } }, 120);
+  };
+  cta.appendChild(btn);
+  wrap.appendChild(cta);
+
+  const facts = el('dl','keyfacts');
+  d.facts.forEach(f => {
+    const box = document.createElement('div');
+    box.appendChild(el('dt',null,f[0]));
+    box.appendChild(el('dd',null,f[1]));
+    facts.appendChild(box);
+  });
+  wrap.appendChild(facts);
+  blocks(wrap, d.body);
+  wrap.appendChild(adSlot());
+  dynEl.appendChild(wrap);
+  document.title = d.cat + ' — Energy In My Area';
+}
+
+function route(requested){
+  const hash = requested || currentRoute || location.hash || '';
+  currentRoute = hash;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('nav').classList.remove('open');
+  document.getElementById('menu').setAttribute('aria-expanded','false');
+
+  const post = hash.match(/^#\/blog\/([a-z0-9-]+)$/);
+  const prov = hash.match(/^#\/provider\/([a-z0-9-]+)$/);
+  const page = hash.match(/^#\/([a-z-]+)$/);
+  const slug = page ? page[1] : '';
+
+  const showDynamic = () => { homeEl.style.display = 'none'; dynPage.classList.add('on'); window.scrollTo(0,0); };
+
+  if(post && findArticle(post[1])){
+    showDynamic(); renderArticle(findArticle(post[1])); markNav('#/blog'); return;
+  }
+  if(prov && findProvider(prov[1])){
+    showDynamic(); renderProvider(findProvider(prov[1])); markNav('#/providers'); return;
+  }
+  if(slug === 'blog'){ showDynamic(); renderBlog(); markNav('#/blog'); return; }
+  if(slug === 'providers'){ showDynamic(); renderProviders(); markNav('#/providers'); return; }
+  if(slug === 'sitemap'){ showDynamic(); renderSitemap(); markNav(''); return; }
+  if(slug === 'rates' && findArticle('how-rates-work')){
+    showDynamic(); renderArticle(findArticle('how-rates-work')); markNav('#/rates'); return;
+  }
+  if(SERVICE_PAGES[slug]){ showDynamic(); renderService(slug); markNav('#/' + slug); return; }
+  if(DOCS[slug]){ showDynamic(); renderDoc(DOCS[slug]); markNav('#/' + slug); return; }
+
+  if(page && PAGES.indexOf(slug) !== -1){
+    homeEl.style.display = 'none';
+    const el2 = document.getElementById('page-' + slug);
+    el2.classList.add('on');
+    document.title = el2.dataset.title + ' — Energy In My Area';
+    markNav('#/' + slug);
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  homeEl.style.display = '';
+  document.title = 'Energy In My Area — compare energy plans at your address';
+  markNav('#home');
+
+  const target = (hash && hash.length > 1 && hash !== '#home' && !page) ? document.querySelector(hash) : null;
+  if(target){
+    setTimeout(() => target.scrollIntoView({ behavior:'smooth', block:'start' }), 30);
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', () => route(location.hash || '#home'));
+
+/* Footer category links pick the service, then show plans if a postcode is in. */
+document.querySelectorAll('[data-service]').forEach(a => {
+  a.addEventListener('click', () => {
+    svcEl.value = a.dataset.service;
+    setTimeout(() => {
+      if(current.zip){ zipEl.value = current.zip; lookup(); }
+      else { zipEl.focus(); }
+    }, 380);
+  });
+});
+
+/* Mobile menu. */
+const menuBtn = document.getElementById('menu');
+const navEl = document.getElementById('nav');
+if(menuBtn && navEl){
+menuBtn.onclick = () => {
+  const open = navEl.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+navEl.addEventListener('click', e => {
+  if(e.target.tagName === 'A'){
+    navEl.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+});
+}
+
+/* Contact form hands off to the visitor's mail app. */
+const csend = document.getElementById('csend');
+if(csend){
+  csend.onclick = () => {
+    const name = document.getElementById('cname').value.trim();
+    const mail = document.getElementById('cmail').value.trim();
+    const msg  = document.getElementById('cmsg').value.trim();
+    const said = document.getElementById('csaid');
+    if(!msg){ said.textContent = 'Add a message first.'; return; }
+    const body = msg + '\n\n— ' + (name || 'anonymous') + (mail ? ' (' + mail + ')' : '');
+    said.textContent = 'Opening your email app…';
+    window.location.href = 'mailto:hello@energyinmyarea.online'
+      + '?subject=' + encodeURIComponent('Message from the site')
+      + '&body=' + encodeURIComponent(body);
+    setTimeout(() => said.textContent = 'If nothing opened, email hello@energyinmyarea.online directly.', 2500);
+  };
+}
+
+/* Consent. Choice is remembered where storage is available and falls back to
+   the current session otherwise. Ads and analytics must not load until this
+   returns "yes" for visitors in regions that require prior consent.          */
+const consentEl = document.getElementById('consent');
+const cyes = document.getElementById('cyes');
+const cno  = document.getElementById('cno');
+function readConsent(){
+  try{ return localStorage.getItem('eima-consent'); }catch(e){ return window.__consent || null; }
+}
+function writeConsent(v){
+  try{ localStorage.setItem('eima-consent', v); }catch(e){ window.__consent = v; }
+}
+function applyConsent(v){
+  if(consentEl) consentEl.classList.remove('on');
+  if(v === 'yes'){
+    /* Load your ad and analytics scripts here, not before. */
+    console.log('[consent] granted — ad and analytics scripts may load');
+  } else {
+    console.log('[consent] declined — no ad or analytics cookies set');
+  }
+}
+if(consentEl && cyes && cno){
+  if(readConsent()){ applyConsent(readConsent()); }
+  else { setTimeout(() => consentEl.classList.add('on'), 900); }
+  cyes.onclick = () => { writeConsent('yes'); applyConsent('yes'); };
+  cno.onclick  = () => { writeConsent('no');  applyConsent('no'); };
+}
+
+route();
+greet();
+</script>
+</body>
+</html>
