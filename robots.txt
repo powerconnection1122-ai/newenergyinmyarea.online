@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-allow: /api/
+Disallow: /api/
 
 Sitemap: https://energyinmyarea.online/sitemap.xml
